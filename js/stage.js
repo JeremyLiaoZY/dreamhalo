@@ -323,7 +323,7 @@
     const photoBox = { ...want, x: pan.x };
     put(base, photoBox);
     put(clear, photoBox);
-    clear.style.visibility = at.mode === "made" ? "hidden" : "visible";
+    clear.style.visibility = at.mode === "made" ? "hidden" : ""; // 不写 visible：往上滑走时要跟着外层一起藏，不然会留在首页的圈里
     at.photo = photoBox;
     // 鼠标一直是鼠标：能点的地方是小手，圈只在点了以后才过去
     const free = at.mode === "look" || at.mode === "write", near = over && free ? nearest().k : -1;
