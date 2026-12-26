@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-CN">
+<!-- data-shop：买码页（shop/）没上线写 soon，上线了写 open，页面上才有“激活码”的入口；guide.html 也有一个，一起改 -->
+<html lang="zh-CN" data-shop="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,16 +10,20 @@
 <meta property="og:description" content="喜欢的图和片子收进来，写一句话，照着它们做出你自己的。">
 <meta property="og:image" content="https://zaomengcang.top/img/cover.png">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="font/serif.css?v=c4a30fc7">
-<link rel="stylesheet" href="css/base.css?v=c4a30fc7">
-<link rel="stylesheet" href="css/home.css?v=c4a30fc7">
-<link rel="stylesheet" href="css/more.css?v=c4a30fc7">
-<script defer src="js/ribbon.js?v=c4a30fc7"></script>
-<script defer src="js/data.js?v=c4a30fc7"></script>
-<script defer src="js/main.js?v=c4a30fc7"></script>
-<script defer src="js/arrive.js?v=c4a30fc7"></script>
-<script defer src="js/stage.js?v=c4a30fc7"></script>
-<script defer src="js/practice.js?v=c4a30fc7"></script>
+<link rel="stylesheet" href="font/serif.css?v=445e3cd1">
+<link rel="stylesheet" href="css/base.css?v=445e3cd1">
+<link rel="stylesheet" href="css/home.css?v=445e3cd1">
+<link rel="stylesheet" href="css/more.css?v=445e3cd1">
+<link rel="stylesheet" href="css/board.css?v=445e3cd1">
+<link rel="stylesheet" href="css/own.css?v=445e3cd1">
+<script defer src="js/ribbon.js?v=445e3cd1"></script>
+<script defer src="js/data.js?v=445e3cd1"></script>
+<script defer src="js/main.js?v=445e3cd1"></script>
+<script defer src="js/arrive.js?v=445e3cd1"></script>
+<script defer src="js/stage.js?v=445e3cd1"></script>
+<script defer src="js/board.js?v=445e3cd1"></script>
+<script defer src="js/own.js?v=445e3cd1"></script>
+<script defer src="js/practice.js?v=445e3cd1"></script>
 </head>
 <body data-sky="morning" data-top="morning">
 <script>
@@ -38,8 +43,9 @@ if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers
 <div class="sun"><button type="button" aria-label="点一下太阳，换个天色"></button></div>
 <canvas id="ribbon" aria-hidden="true"></canvas>
 <nav class="nav" aria-label="网站">
-  <a href="guide.html">怎么用</a>
+  <a class="aside" href="guide.html">怎么用</a>
   <a class="get-it" href="#get">下载</a>
+  <a class="buy in-shop" href="https://buy.zaomengcang.top">激活码</a>
 </nav>
 
 <main>
@@ -108,6 +114,51 @@ if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers
         <div class="chips"></div>
         <div class="row"><p class="line empty" aria-live="polite"></p><button class="go" type="button">开始</button></div>
       </div>
+    </div>
+  </section>
+
+  <section class="part board" id="canvas">
+    <div class="table">
+      <div class="words">
+        <h2><span>一张图，</span><span>拍成一场戏。</span></h2>
+        <p class="lead">挑一张喜欢的，造梦舱照着它想出六个镜头，全摊在画布上。哪张不满意，单独重来。<span class="by-hand">先后不对，拖一下就换。</span></p>
+      </div>
+      <img class="first" src="img/board/first.webp" alt="原来那张：暮色里，她俯身放下一盏河灯" loading="lazy">
+      <svg class="stems" aria-hidden="true"></svg>
+      <ol class="strip">
+        <li class="shot"><div><img src="img/board/1.webp" alt="暮色里的石拱桥，河灯从桥洞漂过来，小船停在远处" loading="lazy" draggable="false"></div><b>1</b></li>
+        <li class="shot"><div><img src="img/board/2.webp" alt="她把刚点亮的河灯捧在胸前" loading="lazy" draggable="false"></div><b>2</b></li>
+        <li class="shot"><div><img src="img/board/3.webp" alt="指尖松开，河灯落在水面上" loading="lazy" draggable="false"></div><b>3</b></li>
+        <li class="shot"><div><img src="img/board/4.webp" alt="她抬头望着漂远的灯" loading="lazy" draggable="false"></div><b>4</b></li>
+        <li class="shot"><div><img src="img/board/5.webp" alt="从桥上往下看，小船四周都是河灯" loading="lazy" draggable="false"></div><b>5</b></li>
+        <li class="shot"><div><img src="img/board/6.webp" alt="她站在船头，河灯排成一条光带，漂过桥洞" loading="lazy" draggable="false"></div><b>6</b></li>
+      </ol>
+      <p class="try" aria-hidden="true"></p>
+    </div>
+  </section>
+
+  <section class="part own" id="own">
+    <div class="wrap">
+      <h2>让自己的电脑来画。</h2>
+      <p class="lead">做图、做视频的模型，也能装进你自己的电脑。看中哪个，点一下“安装”，下好就能用。不用懂 ComfyUI，不用搭节点，也不用再付给别家。</p>
+    </div>
+    <div class="scene">
+      <picture><source media="(max-width: 760px)" srcset="img/own/desk-phone.webp"><img class="photo" src="img/own/desk.webp" width="1448" height="1086" alt="晨光里的书桌，正中一台大屏幕，猫在旁边睡着，另一边插着几枝虞美人" loading="lazy"></picture>
+      <img class="front cat" src="img/own/cat.webp" alt="" loading="lazy">
+      <img class="front poppy" src="img/own/poppy.webp" alt="" loading="lazy">
+      <div class="screen"><div>
+        <h3>本地模型</h3>
+        <p class="machine">这台电脑：RTX 4090（24 GB 显存），64 GB 内存</p>
+        <ul class="models">
+          <li data-gb="18.2" data-kind="图片"><span class="kind">图片</span><div class="model"><b>Qwen-Image 2512</b><span>海报上的中文也写得准。这台电脑跑得动</span></div><span class="size">18.2 GB</span><button type="button" aria-label="安装 Qwen-Image 2512">安装</button></li>
+          <li data-gb="25.3" data-kind="视频"><span class="kind">视频</span><div class="model"><b>MiniMax H3 Flash<i>推荐</i></b><span>带声音，能用首尾帧。这台电脑跑得动</span></div><span class="size">25.3 GB</span><button type="button" aria-label="安装 MiniMax H3 Flash">安装</button></li>
+          <li data-gb="32.9" data-kind="对话"><span class="kind">对话</span><div class="model"><b>Qwen4 35B<i>推荐</i></b><span>写文案、出点子、看图都行。这台电脑跑得动</span></div><span class="size">32.9 GB</span><button type="button" aria-label="安装 Qwen4 35B">安装</button></li>
+        </ul>
+        <p class="said" aria-live="polite">点一下“安装”试试。</p>
+      </div></div>
+    </div>
+    <div class="wrap fine">
+      <p>在“设置 → 本地模型”里装。能跑哪个，看你的电脑，装之前造梦舱就会告诉你。做图，16 GB 内存的 Mac（macOS 26 以上），或者有 8 GB 显存的 Windows 电脑就行。做视频更吃显卡：H3 最好有 24 GB 显存，小一点的模型 16 GB 就行，Mac 会慢很多。</p>
     </div>
   </section>
 
@@ -192,11 +243,12 @@ if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers
       <div class="over">
         <h2><span>装好了，</span><span>跟着做一遍。</span></h2>
         <div class="lessons">
-          <a href="guide.html#connect"><img src="img/tile/boat.webp" alt="" loading="lazy"><span><b>1</b>连上能出图的服务</span></a>
+          <a href="guide.html#connect"><img src="img/tile/train.webp" alt="" loading="lazy"><span><b>1</b>连上能出图的服务</span></a>
           <a href="guide.html#first"><img src="img/tile/lane.webp" alt="" loading="lazy"><span><b>2</b>写一句，出第一张</span></a>
           <a href="guide.html#collect"><div><img src="img/tile/poppy.webp" alt="" loading="lazy"><img src="img/tile/stairs.webp" alt="" loading="lazy"><img src="img/tile/dance.webp" alt="" loading="lazy"><img src="img/tile/paper.webp" alt="" loading="lazy"><img src="img/tile/dune.webp" alt="" loading="lazy"></div><span><b>3</b>把喜欢的收进灵感库</span></a>
-          <a href="guide.html#borrow"><img src="img/pick/lane-bowl.webp" alt="" loading="lazy"><span><b>4</b>照着一张做</span></a>
-          <a href="guide.html#canvas"><img src="img/pick/lane-reed.webp" alt="" loading="lazy"><span><b>5</b>在画布里接着改</span></a>
+          <a href="guide.html#plugin"><img src="img/tile/net.webp" alt="" loading="lazy"><span><b>4</b>装上插件，随手收</span></a>
+          <a href="guide.html#borrow"><img src="img/pick/lane-bowl.webp" alt="" loading="lazy"><span><b>5</b>照着一张做</span></a>
+          <a href="guide.html#canvas"><img src="img/pick/lane-reed.webp" alt="" loading="lazy"><span><b>6</b>在画布里接着改</span></a>
         </div>
       </div>
     </div>
@@ -208,9 +260,10 @@ if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers
       <div class="over">
         <h2>你可能想问</h2>
         <div class="sheet">
-          <details><summary>没有激活码能用吗？</summary><p>能，可以生成 20 次。激活码在你买的时候给你，点右上角“试用还剩 … 次”贴进去，断网也能激活。</p></details>
-          <details><summary>出图要另外花钱吗？</summary><p>画面由你自己在火山方舟、OpenAI 这些服务里的账号去画，费用它们直接收。造梦舱不经手，也不加价。</p></details>
-          <details><summary>我的图和对话存在哪？</summary><p>都在你自己的电脑上。出图的时候，只有这一次要用的图和那句话会发给你选的服务。</p></details>
+          <details><summary>没有激活码能用吗？</summary><p>能，可以生成 20 次，用自己电脑上的模型也算在里面。拿到激活码，点右上角“试用还剩 … 次”贴进去就行，断网也能激活。</p><a class="btn main in-shop" href="https://buy.zaomengcang.top">获取激活码</a></details>
+          <details><summary>不会写提示词怎么办？</summary><p>写一句大白话就行。主页上点一下“用上它”，自带的造梦舱 Skill 就装好了。分镜、运镜、各家模型的写法它都懂，替你把那句话写细。</p></details>
+          <details><summary>出图要另外花钱吗？</summary><p>看让谁来画。用你在火山方舟、OpenAI 这些服务里的账号，费用它们直接收，造梦舱不经手，也不加价。用<a href="#own">装在自己电脑上的模型</a>，就不用再付给别家。</p></details>
+          <details><summary>我的图和对话存在哪？</summary><p>都在你自己的电脑上。用网上的服务出图时，只有这一次要用的图和那句话会发给它。用自己电脑上的模型，图和话都不发出去。</p></details>
           <details><summary>怎么更新？</summary><p>有新版时，右上角会出现“更新”，点一下，换好自己打开。对话、图和画布都不动。Mac 更新后，系统可能再问一次钥匙串和麦克风的权限，点“允许”。</p></details>
           <details><summary>换电脑怎么办？</summary><p>旧电脑上点“设置 → 备份”，存到移动硬盘或 U 盘。新电脑第一次打开时，点“从旧电脑搬过来”，选那个文件夹。Key 不在备份里，要重新贴一次。</p></details>
           <details><summary>生成失败了怎么办？</summary><p>打开“设置 → 任务记录”，点那一条，里面写着原因。看不懂就截个图，发到页面最下面的邮箱。</p></details>
@@ -234,13 +287,14 @@ if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers
         <div class="btns"><button class="btn main" type="button" data-send>发到电脑</button></div>
         <p class="url"></p>
       </div>
+      <p class="keep in-shop"><span>先免费生成 20 次，喜欢再激活。</span><a class="btn main" href="https://buy.zaomengcang.top">获取激活码</a></p>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap foot">
   <p>造梦舱 Dreamhalo。内置的 FFmpeg 按 LGPL 使用，源码包和编译脚本<a href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest">跟每一版放在一起</a>。</p>
-  <p class="write"><span>没找到答案，或者想要激活码？</span><span>写信到<button class="mail" type="button" data-copy>help@zaomengcang.top</button></span></p>
+  <p class="write"><span>没找到答案<i class="no-shop">，或者想要激活码</i>？</span><span>写信到<button class="mail" type="button" data-copy>help@zaomengcang.top</button></span></p>
 </div></footer>
 </body>
 </html>

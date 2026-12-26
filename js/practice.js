@@ -113,7 +113,7 @@
   Site.acts.push({
     el: $(".practice"),
     sky: () => "noon",
-    from: 0.7,
+    from: 0.5,
     rides: () => true,
     place() {
       const box = target.getBoundingClientRect(), view = desk.getBoundingClientRect(), done = index === lessons[which].length - 1;

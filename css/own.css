@@ -1,0 +1,58 @@
+/* 用自己的电脑：一张桌子的照片，屏幕里是造梦舱的“本地模型”，点一下就看见它装好。
+   照片 4:3，尺寸都按照片的宽 --p 算，屏幕里的字才和照片一起放大缩小 */
+.own { --p: max(100vw, 1000px); --screen: 61.9; overflow-x: clip; }
+.own .wrap { z-index: 3; }
+.own .scene { position: relative; width: 100%; height: calc(var(--p) * .725); margin-top: calc(56px - var(--p) * .164); overflow: hidden; }
+.own .photo { position: absolute; left: 50%; top: 0; width: var(--p); height: auto; max-width: none; margin-left: calc(var(--p) * -.5); -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); }
+/* 猫和一朵花从照片里抠出来，放在绸带前面：绸带从猫身后、花后面过去 */
+.own .front { position: absolute; z-index: 3; pointer-events: none; max-width: none; height: auto; }
+.own .cat { left: calc(50% - var(--p) * .5); top: calc(var(--p) * .48); width: calc(var(--p) * .42); }
+.own .poppy { left: calc(50% + var(--p) * .3); top: calc(var(--p) * .3); width: calc(var(--p) * .17); }
+/* 屏幕：照片里那块米白，四边留一点 */
+.own .screen { position: absolute; z-index: 3; left: calc(50% - var(--p) * .3045); width: calc(var(--p) * .6085); top: calc(var(--p) * .1765); height: calc(var(--p) * .344); container-type: size; color: #2c2320; line-height: 1.5; }
+.own .screen > div { --u: 1; display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 6.4cqw; }
+.own h3 { font: 600 calc(var(--u) * 2.9cqw)/1.4 var(--sans); }
+.own .machine { margin-bottom: 2cqw; font-size: calc(var(--u) * 1.62cqw); color: #766860; }
+.own .models { list-style: none; border-radius: 1.6cqw; background: #fff; box-shadow: 0 1cqw 3cqw rgba(120, 72, 40, .1); }
+.own .models li { display: flex; align-items: center; gap: 2cqw; padding: 1.75cqw 2.2cqw; }
+.own .models li + li { border-top: 1px solid #f1e9e2; }
+.own .kind { flex: none; width: 3.2em; font-size: calc(var(--u) * 1.62cqw); color: #766860; }
+.own .model { flex: 1; min-width: 0; }
+.own .model b { display: flex; align-items: center; gap: .6em; font-size: calc(var(--u) * 1.95cqw); font-weight: 600; }
+.own .model b i { padding: 0 .5em; border-radius: .4em; background: #2c2320; color: #fff; font: 500 calc(var(--u) * 1.4cqw)/1.6 var(--sans); }
+.own .model span { display: block; font-size: calc(var(--u) * 1.62cqw); color: #766860; font-variant-numeric: tabular-nums; }
+.own .track { display: block; height: .5cqw; margin-top: .7cqw; border-radius: 1cqw; background: #f1e9e2; overflow: hidden; }
+.own [hidden] { display: none; }
+.own .track.off { visibility: hidden; } /* 位置一直留着，出来和收走时别的字不跳 */
+.own .track::after { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--red); transform: scaleX(var(--done, 0)); transform-origin: 0 0; }
+.own .size { flex: none; font-size: calc(var(--u) * 1.62cqw); color: #766860; font-variant-numeric: tabular-nums; }
+.own .models button { flex: none; min-width: 5em; min-height: 2.35em; padding: 0 1.1em; border-radius: .7em; background: #2c2320; color: #fff; font-size: calc(var(--u) * 1.75cqw); font-weight: 600; transition: background .2s; }
+.own .models button:hover { background: var(--red); }
+.own .models button:disabled { background: none; color: #766860; cursor: default; }
+.own .said { min-height: 1.6em; margin-top: 1.8cqw; font-size: calc(var(--u) * 1.75cqw); font-weight: 600; }
+.own .fine { position: relative; z-index: 3; margin-top: 26px; }
+.own .fine p { max-width: 46em; color: var(--soft); font-size: 15px; }
+
+/* 窗口窄了，屏幕里的字放大一点；再窄就少放一行 */
+@container (max-width: 800px) { .own .screen > div { --u: 1.15; } }
+@container (max-width: 660px) { .own .screen > div { --u: 1.3; } .own .models li:nth-child(3) { display: none; } }
+
+@media (max-width: 760px) {
+  /* 手机上照片放大，让屏幕占满宽；屏幕里少放一行，字放大 */
+  .own { --p: 156vw; }
+  .own .scene { margin-top: calc(30px - var(--p) * .164); }
+  /* 原来的位置猫脸在画面外：手机用没有猫的那张底，猫往右挪进来 */
+  .own .cat { left: calc(50% - var(--p) * .345); top: calc(var(--p) * .492); filter: drop-shadow(0 5px 7px rgba(110, 60, 25, .4)); }
+  .own .poppy { display: none; }
+  .own .screen > div { padding: 0 3cqw; }
+  .own h3 { font-size: 4.4cqw; }
+  .own .machine, .own .models li:nth-child(3), .own .kind, .own .size { display: none; }
+  .own .models { margin-top: 2cqw; border-radius: 3cqw; }
+  .own .models li { gap: 3cqw; padding: 2.4cqw 3.4cqw; }
+  .own .model b { font-size: 3.9cqw; }
+  .own .model b i { font-size: 2.9cqw; }
+  .own .model span { font-size: 3.4cqw; }
+  .own .track { height: 1cqw; margin-top: 1.4cqw; }
+  .own .models button { min-height: 40px; font-size: 3.8cqw; }
+  .own .said { margin-top: 2.4cqw; font-size: 3.5cqw; }
+}

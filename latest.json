@@ -1,20 +1,20 @@
 {
-  "version": "1.0.0",
-  "notes": "- 造梦舱 1.0，第一个正式版。以后有新版，右上角会出现“更新”，点一下就换好\n- 有自己的网站了：zaomengcang.top，下载、第一次怎么打开、怎么用都在里面\n- 遇到问题能找到人了：“设置 → 关于 → 帮助和联系”",
-  "notesEn": "- Dreamhalo 1.0, the first official release. When there's a new version, “Update” appears at the top right: one click and it's done\n- Dreamhalo has its own website, zaomengcang.top (in Chinese): downloads, how to open it the first time, and how to use it\n- You can now reach us: Settings → About → Help and contact",
-  "pub_date": "2026-12-26T08:00:07.790Z",
+  "version": "1.0.1",
+  "notes": "- 画布的“风格”能照好几张图了：可以选几张，也可以直接选灵感库里的一个分组\n- 画布的视频输入框里，在模型和选项中间直接选“全能参考”还是“首尾帧”。默认是全能参考，模型不支持时自动用首尾帧\n- 自带的造梦舱 Skill 收进了软件里，织映照常用它写提示词，设置里不再显示原文。你自己导入的技能和以前一样\n- 没激活、免费的 20 次用完后，自带的造梦舱 Skill 会停下，激活后接着用",
+  "notesEn": "- “Style” on canvases can now follow several pictures: pick a few, or choose a whole group from your inspiration library\n- In the canvas video box, choose between all-purpose references and first and last frames right next to the model. References are the default; models that don't support them use first and last frames\n- The built-in Zaomeng Skill now lives inside the app. Zhiying uses it as before, but Settings no longer shows its text. Skills you imported yourself work the same as always\n- Without activation, the built-in Zaomeng Skill stops once your 20 free generations are used up, and comes back when you activate",
+  "pub_date": "2026-12-26T11:04:51.418Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.0/Dreamhalo_mac-arm64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFE0RE1NaHVZNWc4UmNORkJNU2tNdWl0RzR6WlFPTktUNUg5Z1FFZWVjYkdwelhsTXJLRzVxY0c4ZWsvUkoza2FkbjV1cnRDbE00SlpYbS94WGtWVVFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjcyMDA3CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjAuMAo3c0JjcFI3WDdsMkN1ZGg4MDYxL0l5Zm5WcGE5UFRLR0FNa3J4UkNKby8vWC8xMis2dStDWE1OV096NjM5K2JjWU8xQjEyVUduV09lRGRqMWRnS1ZBQT09Cg==",
-      "size": 43000797,
-      "sha256": "1a392a53505c923178aa0de2e0b6da3154670a715141725f3665a123c97c9acf"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.1/Dreamhalo_mac-arm64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFNST2d0emFoS2x5V3pOb2RaQ0l5azBoTHlQdEgrTlJBTTUrTGpZWkw2SktoZldFMklBL3RsU2VhOFBQVkp5RzBSenM1T3ZMdDN5c3dtczg3Uy83clFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgyODk3CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjAuMQo2K01RdmRtSjhQOFhmeUhkU0YxMG1wak5TalkxemhYR01UM0lzamtIUTRlWUsvMERMQlBpNzE3SDF0eWVza1BjUzM4Y1ZQbVlYSnZPWlJ6VUZHUFhBdz09Cg==",
+      "size": 45461290,
+      "sha256": "c77a9b65ace9c05b86b59f5fbe0079163c729da7a0cea40db24ae79a410bcc20"
     },
     "windows-x86_64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.0/Dreamhalo_windows-x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFVHb2pDYjV2ODNNZkhBaHdiTUttQjA4bGJSVmJwdm5tMzducW8vemRJZjRpUlM3SVRoV2lpZWFONlpFTlVNOGNKOWVmRnY3YUhLODZOR1N2MVdZcUFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjcxOTA5CWZpbGU66YCg5qKm6IixXzEuMC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMApxQzJnNnd3OEhWb0VTRlNqQW9rUHNVWFJuUll5NUxIVkVnYVJjSTZuMjZGZjlQMnZjS1RWNnNGT0VBOXV1WjlUdW1CYmpoVmt4QkJFZUhWR1UzbDlDUT09Cg==",
-      "size": 48332757,
-      "sha256": "e0e54c651dee58f0718cf6ab23a8c5e5f2bf5bbffa79d833bce1e08f45ebdcea"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.1/Dreamhalo_windows-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFhOZXJlQmxOZ3pqeDVnc0ZQWnNtaWt4c256b04zN2J6SzRvZkFaS1N5ZHZteWdXZjZrQlhHd3FIWjRZS2JSeldSU1o0K0hLZDdhL05ITWFpTW1Janc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgzMDkwCWZpbGU66YCg5qKm6IixXzEuMC4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMQp4VUZNZjNTVDNlMm0yM1NPY0R1ai8vb1pBNUtMT05UcjVxc3Nvc2haUndTR054cmU5TUkwbEprUGtXdkR5T0VGZVlpWnQ0Z2hTUnVqTWNPYlpQcGxBUT09Cg==",
+      "size": 48509810,
+      "sha256": "c6f6e05951a11e930f1a6fb10e5ccccee0d2569ef32aebcbf9326fa869512caa"
     }
   }
 }

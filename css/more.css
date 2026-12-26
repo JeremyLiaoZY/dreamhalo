@@ -67,9 +67,9 @@
 .note { margin-top: 12px; font-size: 15px; color: var(--soft); text-wrap: pretty; }
 
 .lessons { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 88px; }
-.lessons a { position: relative; display: block; overflow: hidden; height: 320px; border-radius: 22px; color: #fff; text-decoration: none; background: #3a2019; }
-.lessons a:nth-child(1), .lessons a:nth-child(5) { grid-column: span 7; }
-.lessons a:nth-child(2), .lessons a:nth-child(4) { grid-column: span 5; }
+.lessons a { grid-column: span 4; position: relative; display: block; overflow: hidden; height: 320px; border-radius: 22px; color: #fff; text-decoration: none; background: #3a2019; }
+.lessons a:nth-child(1) { grid-column: span 7; }
+.lessons a:nth-child(2) { grid-column: span 5; }
 .lessons a:nth-child(3) { grid-column: span 12; height: 380px; }
 .lessons img { width: 100%; position: relative; top: -8%; height: 116%; object-fit: cover; transition: scale 1.1s var(--out); } /* 比框高一截，留给它在框里慢慢走 */
 .lessons a:hover img { scale: 1.045; }
@@ -91,6 +91,10 @@ body[data-sky="plum"] .ask h2, body[data-sky="rose"] .ask h2 { color: #fff; }
 .foot { display: flex; flex-wrap: wrap-reverse; justify-content: space-between; align-items: baseline; gap: 14px 40px; }
 .foot .write { font-size: 16px; color: var(--ink); }
 .foot .write span { display: inline-block; }
+.foot .write i { font-style: normal; }
+/* 买码页没上线，入口一个都不能露：要压过各处自己写的 display */
+[data-shop="soon"] .in-shop, [data-shop="open"] .no-shop { display: none !important; }
+.ask details .btn { min-height: 46px; margin: -6px 0 24px; padding: 0 22px; font-size: 16px; }
 
 .end { min-height: 100svh; display: grid; justify-items: center; align-content: start; padding: calc(12svh + min(34svh, 58vw) * 1.38 + 5svh) 20px 5svh; text-align: center; }
 .end .over { min-width: 0; max-width: 100%; }
@@ -113,6 +117,8 @@ body[data-sky="plum"] .ask h2, body[data-sky="rose"] .ask h2 { color: #fff; }
 .part .perch { right: 6%; top: -55px; width: 150px; height: 150px; }
 .end { position: relative; }
 .end .perch { left: 50%; top: 13svh; width: min(34svh, 58vw); aspect-ratio: 1; transform: translateX(-50%); }
+.end .keep { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; margin-top: 34px; font-weight: 600; }
+.end .keep .btn { order: 0; min-height: 46px; padding: 0 22px; font-size: 16px; }
 .end h3 { margin-top: 10px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; }
 @media (max-width: 760px) {
   .part .perch { right: auto; left: 3%; top: -138px; width: 84px; height: 84px; }

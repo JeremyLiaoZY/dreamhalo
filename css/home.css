@@ -121,6 +121,7 @@ body[data-top="dusk"] .hero .btn:not(.main) { background: rgba(255, 255, 255, .2
 }
 /* 窄窗口、平板 */
 @media (min-width: 761px) and (max-width: 1000px) {
+  .steps { left: 24px; transform: none; } /* 居中会碰到右边三个按钮 */
   .say-name, .say-get { left: 51vw; }
   .say-get { max-width: calc(49vw - 14px); }
   .say-get .btn { padding: 0 22px; }
@@ -164,4 +165,8 @@ body[data-top="dusk"] .hero .btn:not(.main) { background: rgba(255, 255, 255, .2
 /* 很矮的手机：先保住按钮 */
 @media (max-width: 760px) and (max-height: 700px) {
   .hero .what { display: none; }
+}
+@media (max-width: 380px) {
+  .steps { gap: 0; font-size: 12.5px; }
+  .steps li { padding: 3px 7px; } /* 右边还有“激活码”，别碰上 */
 }

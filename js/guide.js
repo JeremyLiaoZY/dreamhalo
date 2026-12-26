@@ -1,4 +1,4 @@
-// “怎么用”：五课，每课几屏真界面。spot 是这一屏要点的地方（按 1200×750 的窗口量的）。
+// “怎么用”：六课，每课几屏真界面。spot 是这一屏要点的地方（按 1200×750 的窗口量的）。
 (() => {
   const { $, clamp, ribbon } = Site;
   const { lessons, places } = GUIDE;
@@ -58,8 +58,9 @@
     const after = steps[step + 1] ?? lessons[lesson + 1]?.steps[0];
     if (after) new Image().src = src(after);
     const place = one.at ?? places[one.shot];
-    target = last ? null : place;
+    target = last && !one.at ? null : place; // 最后一步多半是看结果，要点的才圈
     hit.hidden = !target;
+    hit.classList.toggle("row", Boolean(target) && row());
     if (target) Object.assign(hit.style, { left: `${target[0]}px`, top: `${target[1]}px`, width: `${target[2]}px`, height: `${target[3]}px` });
     layout();
   }
@@ -72,9 +73,11 @@
     view = { k, x: clamp(w / 2 - look.x * k, w - W * k, 0), y: clamp(h / 2 - look.y * k, h - H * k, 0) };
     Object.assign(pan.style, { width: `${W}px`, height: `${H}px`, transform: `translate(${view.x}px, ${view.y}px) scale(${k})` });
   }
+  const row = () => target[2] > 180 && target[2] < 300 && target[3] < 40;
   /** 绸带圈在哪（窗口坐标）：按钮圈中间；长输入框圈右边空着的地方，不挡里面的字。 */
   function ring() {
     const [x, y, w, h] = target, long = w > 300;
+    if (row()) return { x: x + w + 20, y: y + h / 2, r: 27 }; // 菜单里的一行自己亮着，圈在行尾，不挡字，也不套进上下几行
     return { x: x + w * (long ? 0.72 : 0.5), y: y + (long ? Math.min(h / 2, 34) : h / 2), r: long ? 38 : clamp(Math.max(w, h) / 2 + 9, 30, 84) };
   }
 
