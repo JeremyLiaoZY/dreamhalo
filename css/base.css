@@ -1,0 +1,73 @@
+/* 两个页面共用：颜色、字、天空、按钮、绸带那层 */
+:root {
+  --ink: #4a211d;
+  --soft: #7a5b53;
+  --red: #d63a17;
+  --paper: #fffaf5;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: "Songti SC", "Noto Serif SC Variable", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --out: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { color: var(--ink); background: #f3e3d8; font: 17px/1.75 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+h1 span, h2 span { display: inline-block; } /* 断行只断在逗号后面 */
+h2 { font-size: clamp(32px, 4.4vw, 60px); letter-spacing: .01em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+
+/* 天空：四张叠在一起，换的时候慢慢过渡 */
+.sky, .sky i { position: fixed; inset: 0; }
+.sky { z-index: -1; }
+.sky i { opacity: 0; transition: opacity 1.4s ease; }
+.sky .night { background: linear-gradient(#27304f, #6a587c 52%, #c98d7e); }
+.sky .morning { background: linear-gradient(#b9cde4, #ebded9 55%, #ffdfc2); }
+.sky .noon { background: linear-gradient(#fffaf3, #ffe9da); }
+.sky .dusk { background: linear-gradient(#4b2047, #b2453f 58%, #f0925c); }
+.sky .plum { background: linear-gradient(#93506a, #cb6a55 58%, #f4a878); }
+.sky .rose { background: linear-gradient(#ef9fb4, #ffb49a 50%, #ffe0ae); }
+body[data-sky="night"] .night, body[data-sky="morning"] .morning, body[data-sky="noon"] .noon,
+body[data-sky="dusk"] .dusk, body[data-sky="plum"] .plum, body[data-sky="rose"] .rose { opacity: 1; }
+
+#ribbon { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+/* 太阳：在绸带的圈里，跟着它走 */
+.sun { position: fixed; z-index: 1; left: 0; top: 0; width: 2px; height: 2px; transform: translate(30vw, 31svh); }
+.sun button { position: absolute; left: -1px; top: -1px; width: 200px; height: 200px; margin: -99px; border-radius: 50%; }
+.sun::before { content: ""; position: absolute; left: -299px; top: -299px; width: 600px; height: 600px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle closest-side, var(--core, #fffaea) 0, var(--edge, #ffe9d0) 41%, var(--halo, rgba(255, 236, 212, .6)) 41.4%, rgba(255, 240, 220, 0) 100%); transition: --core 1.2s, --edge 1.2s; }
+.sun.off button { pointer-events: none; }
+
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 27px; background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform .35s var(--out), box-shadow .35s var(--out); }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(120, 40, 20, .2); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.main { background: var(--red); color: #fff; order: -1; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 18px 24px; pointer-events: none; }
+.nav a { pointer-events: auto; padding: 8px 18px; border-radius: 20px; background: rgba(255, 252, 248, .86); font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s, opacity .4s, margin .5s var(--out); }
+.nav a:hover { background: #fff; }
+.nav .home { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+.nav .home img { width: 22px; height: 22px; border-radius: 5px; }
+.nav .get-it { background: var(--red); box-shadow: 0 0 0 2.5px rgba(255, 252, 248, .92); color: #fff; opacity: 0; margin-right: -78px; pointer-events: none; }
+.nav .get-it:hover { background: #c23211; }
+.nav.on .get-it { opacity: 1; margin-right: 0; pointer-events: auto; }
+
+.phone .pc { display: none; }
+body:not(.phone) .on-phone { display: none; }
+
+.mail { margin: 0 .3em; padding: 0; border: 0; background: none; color: var(--red); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: copy; user-select: text; }
+footer { position: relative; z-index: 3; padding: 28px 0 36px; font-size: 14px; color: var(--soft); }
+
+@media (max-width: 760px) {
+  .nav { padding: 12px 14px; }
+  .showing .nav a:first-child, body[data-at="get"] .nav a:first-child { opacity: 0; pointer-events: none; } /* 让给步骤条、让给太阳 */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

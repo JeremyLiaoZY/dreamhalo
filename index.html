@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>造梦舱：看到喜欢的，做出自己的</title>
+<meta name="description" content="喜欢的图和片子收进来，写一句话，照着它们做出你自己的。Mac 和 Windows 都能用。">
+<meta property="og:title" content="造梦舱：看到喜欢的，做出自己的">
+<meta property="og:description" content="喜欢的图和片子收进来，写一句话，照着它们做出你自己的。">
+<meta property="og:image" content="https://zaomengcang.top/img/cover.png">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="font/serif.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/more.css">
+<script defer src="js/ribbon.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/arrive.js"></script>
+<script defer src="js/stage.js"></script>
+<script defer src="js/practice.js"></script>
+</head>
+<body data-sky="morning" data-top="morning">
+<script>
+// 第一次进来、停在最上面，才放开场；没有动画权限的、从别处跳进来的，直接看内容
+if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.body.classList.add("opening");
+  document.body.dataset.sky = "night";
+  // 脚本没下来，天也要亮，下载按钮要能点
+  setTimeout(() => {
+    if (window.Site) return;
+    document.body.classList.remove("opening");
+    document.body.dataset.sky = "morning";
+  }, 5000);
+}
+</script>
+<div class="sky" aria-hidden="true"><i class="night"></i><i class="morning"></i><i class="noon"></i><i class="dusk"></i><i class="plum"></i><i class="rose"></i></div>
+<div class="sun"><button type="button" aria-label="点一下太阳，换个天色"></button></div>
+<canvas id="ribbon" aria-hidden="true"></canvas>
+<nav class="nav" aria-label="网站">
+  <a href="guide.html">怎么用</a>
+  <a class="get-it" href="#get">下载</a>
+</nav>
+
+<main>
+  <section class="hero"><div class="pin">
+    <div class="say-name"><svg class="name" viewBox="-8 -3 354 186" role="img" aria-label="造梦舱 Dreamhalo"><g transform="translate(0 0)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M13 9L21 18" stroke-width="13.00"/><path pathLength="1" d="M7 39H25V68C22 77 15 84 6 89M25 70C32 86 46 92 63 92H100" stroke-width="13.00"/><path pathLength="1" d="M48 7C46 15 42 22 37 28M47 18H92" stroke-width="13.00"/><path pathLength="1" d="M69 6V37" stroke-width="11.96"/><path pathLength="1" d="M38 38H100" stroke-width="12.48"/><path pathLength="1" d="M49 54H91V76H49Z" stroke-width="11.70"/></g><g transform="translate(115 0)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M10 20H48" stroke-width="12.74"/><path pathLength="1" d="M29 7V43" stroke-width="11.70"/><path pathLength="1" d="M27 24C23 33 17 38 8 42M32 26C35 31 39 34 44 37" stroke-width="11.96"/><path pathLength="1" d="M58 20H96" stroke-width="12.74"/><path pathLength="1" d="M77 7V43" stroke-width="11.70"/><path pathLength="1" d="M75 24C71 32 65 37 58 40M79 24C83 33 89 38 99 42" stroke-width="11.96"/><path pathLength="1" d="M45 50C39 58 31 65 18 70M43 55H90C86 81 64 94 25 98" stroke-width="12.74"/><path pathLength="1" d="M50 71L54.5 74.5" stroke="currentColor" stroke-width="11.96"/></g><g transform="translate(230 0)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M28 6L24 14" stroke-width="11.96"/><path pathLength="1" d="M27 19H47V84C47 91 43 94 36 92M27 19H11V60C11 75 9 84 2 93" stroke-width="11.44"/><path pathLength="1" d="M1 54H55" stroke-width="11.18"/><path pathLength="1" d="M29 33V39M29 69V75" stroke-width="8.06"/><path pathLength="1" d="M79 7C74 21 67 31 56 39M79 7C84 21 92 31 103 38" stroke-width="13.00"/><path pathLength="1" d="M67 50H92V61C92 68 88 70 81 68M67 50V80C67 88 71 92 79 92H88C96 92 100 88 100 79" stroke-width="11.96"/></g><g transform="translate(1 117.8) scale(0.555)"><g fill="none" stroke="currentColor" stroke-width="15.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" transform="translate(0 0)" d="M0 27V100H22A36.5 36.5 0 0 0 22 27Z"/><path pathLength="1" transform="translate(82.5 0)" d="M0 48V100M0 74C0 58 9 48 23 48"/><path pathLength="1" transform="translate(119.5 0)" d="M1 74H54A27 27 0 1 0 47 92"/><path pathLength="1" transform="translate(197.5 0)" d="M27 46A27 27 0 1 1 27 100A27 27 0 1 1 27 46ZM54 48V100"/><path pathLength="1" transform="translate(278.5 0)" d="M0 48V100M0 68A18.5 20 0 0 1 37 68V100M37 68A18.5 20 0 0 1 74 68V100"/><path pathLength="1" transform="translate(379.5 0)" d="M0 22V100M0 70A22.5 22 0 0 1 45 70V100"/><path pathLength="1" transform="translate(448.5 0)" d="M27 46A27 27 0 1 1 27 100A27 27 0 1 1 27 46ZM54 48V100"/><path pathLength="1" transform="translate(529.5 0)" d="M0 22V100"/><path pathLength="1" transform="translate(554.5 0)" d="M27 46A27 27 0 1 1 27 100A27 27 0 1 1 27 46Z"/></g></g></svg></div>
+    <div class="say-get">
+      <h1>看到喜欢的，做出自己的。</h1>
+      <p class="what"><span>喜欢的图片、视频收进来，</span><span>写一句话，</span><span>照着做出你自己的。</span></p>
+      <div class="btns pc">
+        <a class="btn" data-os="mac" href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest/download/Dreamhalo_mac-arm64.dmg">下载 Mac 版</a>
+        <a class="btn" data-os="win" href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest/download/Dreamhalo_windows-x64-setup.exe">下载 Windows 版</a>
+      </div>
+      <p class="need pc">Mac 要 M 系列芯片，macOS 11 以上。Windows 10、11 都行。</p>
+      <div class="on-phone">
+        <p>造梦舱装在电脑上。把网址发过去，在电脑上打开。</p>
+        <div class="btns"><button class="btn main" type="button" data-send>发到电脑</button></div>
+        <p class="url"></p>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">点我，换个天色</p>
+  </div></section>
+
+  <section class="stage" id="demo" aria-label="造梦舱怎么用">
+    <div class="layer back">
+      <div class="pick">
+        <img class="photo dim" alt="">
+        <img class="photo clear" alt="">
+        <img class="photo new" alt="">
+        <div class="origin"><img alt=""></div>
+      </div>
+    </div>
+    <div class="layer front">
+      <ol class="steps"><li>收一张</li><li>圈一点</li><li>写一句</li><li>出来了</li></ol>
+      <div class="gather">
+        <div class="head">
+          <h2><span>喜欢的，</span><span>先收进来。</span></h2>
+          <p>图片、视频都能收。<span>好在哪，造梦舱自己看得懂。</span></p>
+        </div>
+        <div class="window" aria-hidden="true">
+          <div class="bar"><span><b>主页</b><b class="now">灵感库</b><b>画布</b><b>短剧</b><b>应用</b><b>资产</b></span></div>
+          <div class="search">搜索灵感，也可以粘贴链接收进来</div>
+          <div class="add"><b>我的风格</b><b>收进来</b></div>
+          <div class="sorts"><b class="now">全部</b><b>图片</b><b>视频</b><b>提示词</b><b>收藏</b></div>
+        </div>
+      </div>
+      <div class="zoom" aria-hidden="true"><img src="img/pick/sea.webp" alt=""></div>
+      <div class="look" role="dialog" aria-label="造梦舱拆出来的">
+        <figure><img alt=""></figure>
+        <div class="text">
+          <p class="why"></p>
+          <dl>
+            <dt>颜色</dt><dd class="colors"></dd>
+            <dt>光</dt><dd data-part="light"></dd>
+            <dt>构图</dt><dd data-part="frame"></dd>
+            <dt>能学走的一招</dt><dd data-part="tip"></dd>
+          </dl>
+          <p class="note">这些话都是造梦舱自己看出来的。</p>
+        </div>
+        <button class="close" type="button" aria-label="关上">×</button>
+      </div>
+      <div class="touch"></div>
+      <div class="tag" aria-hidden="true"></div>
+      <div class="ask-box">
+        <h2><span>喜欢哪一点，</span><span>就圈哪一点。</span></h2>
+        <div class="albums"></div>
+        <div class="chips"></div>
+        <div class="row"><p class="line empty" aria-live="polite"></p><button class="go" type="button">开始</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part practice" id="open">
+    <div class="wrap">
+      <div class="over">
+        <h2><span>第一次打开，</span><span>先在这儿练一遍。</span></h2>
+        <p class="lead">安装包没有买苹果和微软的开发者签名，所以第一次打开，系统会拦一下。照着点几下就好，只有这一次。请只从这个网页下载。</p>
+        <div class="which" role="group" aria-label="你的电脑"><button type="button" data-which="mac">Mac</button><button type="button" data-which="win">Windows</button></div>
+        <div class="tell"><p aria-live="polite"></p><span></span><button type="button" hidden>再练一遍</button></div>
+      </div>
+      <div class="desk">
+        <div class="pane" data-pane="dmg">
+          <div class="bar"><i></i><i></i><i></i><b>造梦舱</b></div>
+          <div class="body drag"><button class="icon" type="button" id="app-icon"><img src="img/icon.png" alt="" draggable="false">造梦舱</button><span class="arrow" aria-hidden="true">→</span><div class="icon" id="app-folder"><div class="folder"></div>应用程序</div></div>
+        </div>
+        <div class="pane" data-pane="apps">
+          <div class="bar"><i></i><i></i><i></i><b>应用程序</b></div>
+          <div class="body drag"><button class="icon" type="button" id="app-open"><img src="img/icon.png" alt="" draggable="false">造梦舱</button></div>
+        </div>
+        <div class="pane alert" data-pane="alert">
+          <div class="body"><img src="img/icon.png" alt=""><b>未打开“造梦舱”</b><p>Apple 无法验证它是否包含恶意软件。</p><button class="key blue" type="button" id="alert-ok">完成</button><button class="key" type="button" id="alert-trash">移到废纸篓</button></div>
+        </div>
+        <div class="pane settings" data-pane="settings">
+          <div class="bar"><i></i><i></i><i></i><b>隐私与安全性</b></div>
+          <div class="body"><h4>安全性</h4><div class="line off"><span>允许以下来源的应用程序</span><span>App Store 与已知开发者</span></div><div class="line"><span>已阻止“造梦舱”，以保护 Mac。</span><button class="key" type="button" id="open-anyway">仍要打开</button></div></div>
+        </div>
+        <div class="pane alert" data-pane="password">
+          <div class="body"><img src="img/icon.png" alt=""><b>要打开“造梦舱”吗？</b><p>真正安装时，这里要输开机密码。</p><button class="key blue" type="button" id="password-ok">好</button></div>
+        </div>
+        <div class="pane" data-pane="file">
+          <div class="bar"><b>下载</b></div>
+          <div class="body drag"><button class="icon" type="button" id="file-open"><img src="img/icon.png" alt="" draggable="false">Dreamhalo_windows-x64-setup</button></div>
+        </div>
+        <div class="pane smart" data-pane="smart">
+          <div class="body"><h4>Windows 已保护你的电脑</h4><p>Microsoft Defender SmartScreen 阻止了无法识别的应用启动。运行此应用可能会导致你的电脑存在风险。</p><button class="more" type="button" id="smart-more">更多信息</button><p class="detail">应用：Dreamhalo_windows-x64-setup.exe<br>发布者：未知发布者</p><div class="foot"><button class="key run" type="button" id="smart-run">仍要运行</button><button class="key" type="button" id="smart-no">不运行</button></div></div>
+        </div>
+        <div class="pane setup" data-pane="setup">
+          <div class="bar"><b>造梦舱 安装</b></div>
+          <div class="body"><h4>欢迎安装造梦舱</h4><p>点“下一步”继续。</p><div class="foot"><button class="key blue" type="button" id="setup-next">下一步</button></div></div>
+        </div>
+        <div class="pane done" data-pane="done">
+          <div class="body"><img src="img/icon.png" alt=""><h4>打开了。</h4></div>
+        </div>
+      </div>
+      <div class="over">
+        <details class="plain" data-for="mac">
+          <summary>没看到“仍要打开”？</summary>
+          <p>它只在你双击过造梦舱之后的一小时里有。再双击一次，回到“隐私与安全性”就看到了。</p>
+        </details>
+        <details class="plain" data-for="win" hidden>
+          <summary>没看到“仍要运行”？</summary>
+          <p>那弹的是“智能应用控制”，Windows 11 更严的一档，不能单独放行。要装只能把它整个关掉：“Windows 安全中心 → 应用和浏览器控制 → 智能应用控制”，选“关闭”。关掉以后，别的没签名的软件它也不拦了，介意的话先别装。</p>
+        </details>
+        <details class="plain">
+          <summary>看文字版步骤</summary>
+          <div class="two">
+            <div>
+              <h3>Mac</h3>
+              <ol>
+                <li>打开下载的文件，把造梦舱拖进“应用程序”。</li>
+                <li>双击造梦舱。系统说无法验证它，点“完成”，别点“移到废纸篓”。</li>
+                <li>打开“系统设置 → 隐私与安全性”，往下滑到“安全性”，点“仍要打开”，输入开机密码。</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Windows</h3>
+              <ol>
+                <li>双击下载的文件。弹出“Windows 已保护你的电脑”时，点“更多信息”，再点“仍要运行”。</li>
+                <li>一路“下一步”装完。</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wrap">
+      <i class="perch" data-perch="noon 0 0.62" aria-hidden="true"></i>
+      <div class="over">
+        <h2><span>装好了，</span><span>跟着做一遍。</span></h2>
+        <div class="lessons">
+          <a href="guide.html#connect"><img src="img/tile/boat.webp" alt="" loading="lazy"><span><b>1</b>连上能出图的服务</span></a>
+          <a href="guide.html#first"><img src="img/tile/lane.webp" alt="" loading="lazy"><span><b>2</b>写一句，出第一张</span></a>
+          <a href="guide.html#collect"><div><img src="img/tile/poppy.webp" alt="" loading="lazy"><img src="img/tile/stairs.webp" alt="" loading="lazy"><img src="img/tile/dance.webp" alt="" loading="lazy"><img src="img/tile/paper.webp" alt="" loading="lazy"><img src="img/tile/dune.webp" alt="" loading="lazy"></div><span><b>3</b>把喜欢的收进灵感库</span></a>
+          <a href="guide.html#borrow"><img src="img/pick/lane-bowl.webp" alt="" loading="lazy"><span><b>4</b>照着一张做</span></a>
+          <a href="guide.html#canvas"><img src="img/pick/lane-reed.webp" alt="" loading="lazy"><span><b>5</b>在画布里接着改</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part ask" id="help">
+    <div class="wrap">
+      <i class="perch" data-perch="plum 1 0.7" aria-hidden="true"></i>
+      <div class="over">
+        <h2>你可能想问</h2>
+        <div class="sheet">
+          <details><summary>没有激活码能用吗？</summary><p>能，可以生成 20 次。激活码在你买的时候给你，点右上角“试用还剩 … 次”贴进去，断网也能激活。</p></details>
+          <details><summary>出图要另外花钱吗？</summary><p>画面由你自己在火山方舟、OpenAI 这些服务里的账号去画，费用它们直接收。造梦舱不经手，也不加价。</p></details>
+          <details><summary>我的图和对话存在哪？</summary><p>都在你自己的电脑上。出图的时候，只有这一次要用的图和那句话会发给你选的服务。</p></details>
+          <details><summary>怎么更新？</summary><p>有新版时，右上角会出现“更新”，点一下，换好自己打开。对话、图和画布都不动。Mac 更新后，系统可能再问一次钥匙串和麦克风的权限，点“允许”。</p></details>
+          <details><summary>换电脑怎么办？</summary><p>旧电脑上点“设置 → 备份”，存到移动硬盘或 U 盘。新电脑第一次打开时，点“从旧电脑搬过来”，选那个文件夹。Key 不在备份里，要重新贴一次。</p></details>
+          <details><summary>生成失败了怎么办？</summary><p>打开“设置 → 任务记录”，点那一条，里面写着原因。看不懂就截个图，发到下面的邮箱。</p></details>
+          <p class="write">没找到答案，或者想要激活码？写信到<button class="mail" type="button" data-copy>help@zaomengcang.top</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="get">
+    <i class="perch" data-perch="rose 1 0.86" aria-hidden="true"></i>
+    <div class="over">
+      <h2>天又亮了。</h2>
+      <h3>今天看到什么喜欢的，就从它开始。</h3>
+      <div class="btns pc">
+        <a class="btn" data-os="mac" href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest/download/Dreamhalo_mac-arm64.dmg">下载 Mac 版</a>
+        <a class="btn" data-os="win" href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest/download/Dreamhalo_windows-x64-setup.exe">下载 Windows 版</a>
+      </div>
+      <p class="need pc">Mac 要 M 系列芯片，macOS 11 以上。Windows 10、11 都行。</p>
+      <div class="on-phone">
+        <p>造梦舱装在电脑上。把网址发过去，在电脑上打开。</p>
+        <div class="btns"><button class="btn main" type="button" data-send>发到电脑</button></div>
+        <p class="url"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">造梦舱 Dreamhalo。内置的 FFmpeg 按 LGPL 使用，源码包和编译脚本<a href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest">跟每一版放在一起</a>。</div></footer>
+</body>
+</html>

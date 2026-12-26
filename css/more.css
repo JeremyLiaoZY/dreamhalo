@@ -1,0 +1,118 @@
+/* 首页下半截：练一遍、怎么用、想问的、收尾 */
+.part { position: relative; padding: clamp(110px, 17vh, 190px) 0 0; }
+.part .lead { max-width: 36em; margin-top: 14px; color: var(--soft); text-wrap: pretty; }
+.over { position: relative; z-index: 3; }
+
+.which { display: inline-flex; gap: 2px; margin-top: 26px; padding: 5px; border-radius: 25px; background: #fff; }
+.which button { min-height: 40px; padding: 0 22px; border-radius: 20px; font-weight: 600; }
+.which button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.desk { position: relative; z-index: 1; height: clamp(410px, 54vh, 560px); margin-top: 16px; border-radius: 28px; overflow: hidden; background: url(../img/tile/balloon.webp) center / cover; box-shadow: 0 40px 100px rgba(130, 60, 30, .22); font-size: 14px; line-height: 1.6; user-select: none; -webkit-user-select: none; }
+.desk::before { content: ""; position: absolute; inset: 0; background: rgba(255, 240, 228, .28); }
+.pane { position: absolute; left: 50%; top: 50%; width: min(460px, 90%); border-radius: 16px; background: #fbf9f7; color: #221d1b; box-shadow: 0 24px 70px rgba(30, 14, 8, .34); transform: translate(-50%, -50%) scale(.94); opacity: 0; visibility: hidden; transition: opacity .25s, transform .5s var(--out), visibility .25s; }
+.pane.on { opacity: 1; visibility: visible; transform: translate(-50%, -50%); }
+.pane.shake { animation: shake .42s; }
+@keyframes shake { 20%, 60% { translate: -9px 0; } 40%, 80% { translate: 9px 0; } }
+.pane .bar { display: flex; gap: 7px; align-items: center; height: 36px; padding: 0 14px; border-bottom: 1px solid #ebe5e0; font-size: 13px; color: #6f6661; }
+.pane .bar i { width: 11px; height: 11px; border-radius: 50%; background: #d6cfca; }
+.pane .bar b { flex: 1; text-align: center; padding-right: 47px; font-weight: 600; }
+.pane .body { padding: 24px; }
+.pane .key { min-height: 34px; padding: 0 18px; border-radius: 10px; background: #e9e4e0; font-weight: 600; }
+.pane .key.blue { background: #2f7cf6; color: #fff; }
+.drag { display: flex; justify-content: space-around; align-items: center; padding: 34px 20px 30px !important; text-align: center; }
+.icon { display: grid; justify-items: center; gap: 8px; padding: 6px; border-radius: 14px; font-weight: 600; touch-action: none; }
+.icon img { width: 84px; height: 84px; pointer-events: none; }
+.icon.held { cursor: grabbing; transition: none !important; }
+.folder { width: 88px; height: 70px; margin: 7px 0; border-radius: 6px 12px 12px 12px; background: linear-gradient(#7fc1f5, #57a3e6); position: relative; }
+.folder::before { content: ""; position: absolute; left: 0; top: -8px; width: 38px; height: 12px; border-radius: 6px 6px 0 0; background: #7fc1f5; }
+.folder::after { content: "A"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 30px/1 var(--sans); color: rgba(255, 255, 255, .85); }
+.drag .arrow { font-size: 30px; color: #c9beb7; }
+.alert { width: min(300px, 88%); }
+.alert .body { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 20px 20px 18px; }
+.alert .key { margin-top: 24px; }
+.alert img { width: 60px; }
+.alert .key { width: 100%; }
+.settings .line { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #f1ece8; }
+.settings h4 { margin-bottom: 10px; font-size: 16px; }
+.settings .line + .line { margin-top: 10px; }
+.settings .off { opacity: .5; }
+.smart { width: min(480px, 94%); border-radius: 0; background: #1467b3; color: #fff; }
+.smart .body { padding: 30px; }
+.smart h4 { margin-bottom: 14px; font-size: 23px; font-weight: 500; }
+.smart .more { margin-top: 12px; color: #fff; text-decoration: underline; }
+.smart .detail { margin-top: 12px; display: none; }
+.smart.open .detail { display: block; }
+.smart.open .more { display: none; }
+.smart .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 34px; }
+.smart .key { border-radius: 0; background: rgba(255, 255, 255, .2); color: #fff; border: 1px solid rgba(255, 255, 255, .5); }
+.smart .run { display: none; }
+.smart.open .run { display: block; }
+.setup { border-radius: 8px; }
+.setup .foot { display: flex; justify-content: flex-end; margin-top: 50px; }
+.setup .key, .file { border-radius: 6px; }
+.done { background: linear-gradient(#b9cde4, #ebded9 55%, #ffdfc2); }
+.done .body { display: grid; justify-items: center; gap: 12px; padding: 40px 24px 34px; text-align: center; }
+.done img { width: 104px; }
+.done h4 { margin-top: 70px; font: 700 26px/1.4 var(--serif); }
+.tell { display: flex; align-items: baseline; gap: 14px; margin-top: 22px; }
+.tell p { flex: 1; font: 700 clamp(20px, 2vw, 26px)/1.5 var(--serif); }
+.tell span { color: var(--soft); font-variant-numeric: tabular-nums; }
+.tell button { min-height: 40px; padding: 0 18px; border-radius: 20px; background: #fff; font-weight: 600; font-size: 15px; }
+.plain { margin-top: 10px; }
+.tell + .plain, .over > .plain:first-child { margin-top: 22px; }
+.plain > p { max-width: 42em; margin: 6px 0 10px; }
+.plain summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.plain .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 60px; margin-top: 14px; }
+.plain ol { margin: 6px 0 0 1.3em; }
+.plain li { margin-top: 6px; }
+.note { margin-top: 12px; font-size: 15px; color: var(--soft); text-wrap: pretty; }
+
+.lessons { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 88px; }
+.lessons a { position: relative; display: block; overflow: hidden; height: 320px; border-radius: 22px; color: #fff; text-decoration: none; background: #3a2019; }
+.lessons a:nth-child(1), .lessons a:nth-child(5) { grid-column: span 7; }
+.lessons a:nth-child(2), .lessons a:nth-child(4) { grid-column: span 5; }
+.lessons a:nth-child(3) { grid-column: span 12; height: 380px; }
+.lessons img { width: 100%; position: relative; top: -8%; height: 116%; object-fit: cover; transition: scale 1.1s var(--out); } /* 比框高一截，留给它在框里慢慢走 */
+.lessons a:hover img { scale: 1.045; }
+.lessons a::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(30, 10, 5, .72)); }
+.lessons div { display: flex; gap: 6px; height: 100%; }
+.lessons div img { flex: 1; min-width: 0; }
+.lessons b { margin-right: 14px; font-family: var(--sans); font-weight: 600; opacity: .8; }
+.lessons span { position: absolute; z-index: 1; left: 26px; right: 26px; bottom: 20px; font: 700 26px/1.4 var(--serif); }
+
+.ask h2 { transition: color .4s; }
+body[data-sky="plum"] .ask h2, body[data-sky="rose"] .ask h2 { color: #fff; }
+.ask .sheet { margin-top: 88px; padding: 10px 34px; border-radius: 26px; background: var(--paper); }
+.ask details + details { border-top: 1px solid #f0e2da; }
+.ask summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 19px; font-weight: 600; cursor: pointer; list-style: none; }
+.ask summary::-webkit-details-marker { display: none; }
+.ask summary::after { content: ""; flex: none; width: 11px; height: 11px; margin-top: 8px; border: solid var(--red); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .35s var(--out); }
+.ask details[open] summary::after { transform: translateY(5px) rotate(225deg); }
+.ask details p { max-width: 42em; padding-bottom: 22px; color: var(--soft); }
+.ask .write { padding: 22px 0 20px; border-top: 1px solid #f0e2da; }
+
+.end { min-height: 100svh; display: grid; justify-items: center; align-content: start; padding: calc(12svh + min(34svh, 58vw) * 1.38 + 5svh) 20px 5svh; text-align: center; }
+.end .over { min-width: 0; max-width: 100%; }
+.end .btns { justify-content: center; margin-top: 26px; }
+
+@media (max-width: 760px) {
+  .desk { height: 460px; border-radius: 20px; }
+  .plain .two { grid-template-columns: 1fr; }
+  .tell { flex-wrap: wrap; row-gap: 4px; min-height: 92px; align-content: end; }
+  .tell p { flex-basis: 100%; }
+  .lessons { gap: 12px; }
+  .lessons a:nth-child(n) { grid-column: span 12; height: 210px; }
+  .ask .sheet { padding: 4px 20px; }
+  .icon img { width: 68px; height: 68px; }
+}
+
+/* 绸带歇脚的地方：它绕着这个看不见的圆 */
+.perch { position: absolute; border-radius: 50%; }
+.part .wrap { position: relative; }
+.part .perch { right: 6%; top: -55px; width: 150px; height: 150px; }
+.end { position: relative; }
+.end .perch { left: 50%; top: 13svh; width: min(34svh, 58vw); aspect-ratio: 1; transform: translateX(-50%); }
+.end h3 { margin-top: 10px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; }
+@media (max-width: 760px) {
+  .part .perch { right: auto; left: 3%; top: -138px; width: 84px; height: 84px; }
+  .part .lessons, .ask .sheet { margin-top: 30px; }
+}
