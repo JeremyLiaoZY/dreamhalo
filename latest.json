@@ -1,20 +1,20 @@
 {
-  "version": "1.0.1",
-  "notes": "- 画布的“风格”能照好几张图了：可以选几张，也可以直接选灵感库里的一个分组\n- 画布的视频输入框里，在模型和选项中间直接选“全能参考”还是“首尾帧”。默认是全能参考，模型不支持时自动用首尾帧\n- 自带的造梦舱 Skill 收进了软件里，织映照常用它写提示词，设置里不再显示原文。你自己导入的技能和以前一样\n- 没激活、免费的 20 次用完后，自带的造梦舱 Skill 会停下，激活后接着用",
-  "notesEn": "- “Style” on canvases can now follow several pictures: pick a few, or choose a whole group from your inspiration library\n- In the canvas video box, choose between all-purpose references and first and last frames right next to the model. References are the default; models that don't support them use first and last frames\n- The built-in Zaomeng Skill now lives inside the app. Zhiying uses it as before, but Settings no longer shows its text. Skills you imported yourself work the same as always\n- Without activation, the built-in Zaomeng Skill stops once your 20 free generations are used up, and comes back when you activate",
-  "pub_date": "2026-12-26T11:04:51.418Z",
+  "version": "1.0.3",
+  "notes": "- 电脑上早就装好的本地模型能直接接进来：打开“设置 → 本地模型”，Ollama、LM Studio 里的对话模型点一下就能用；ComfyUI 会列出你跑通过的工作流，接上一条就多一个能选的模型，你自己调好的设置都不动\n- 修好了用本地模型生成视频时，算完了却存不下来的问题\n- 画布上视频的时长改成了滑块，能拖几秒跟着模型走，比如 Seedance 2.5 是 4 到 30 秒；也可以直接打数字。比例和分辨率只列这个模型能出的\n- 视频带不带声音改成了开关\n- 让织映出视频时，提示词里标了时间就照它的长度出；没标的，织映按内容定几秒，并告诉你\n- 优云智算的 MiniMax H3 又能用了（它那边改了名字），并加上 Seedance 2.6 和 HappyWan。到“设置 → 服务商”里刷新一下模型就会出现\n- 服务商的 Key 不在这台电脑上时，它的模型照样列在画布的模型菜单里，点了就去填\n- 在画布上拖动、按空白处，不再弹出豆包这类划词工具的工具条，也不会误拷节点",
+  "notesEn": "- Use the local models you already have. Open Settings → Local Models: chat models in Ollama and LM Studio connect with one click, and ComfyUI lists the workflows you've run. Connect one and it becomes a model you can pick, with your own tuning left as it is\n- Fixed videos made by local models failing to save after they finished\n- Video length on canvases is now a slider that follows the model, such as 4 to 30 seconds for Seedance 2.5. You can also type a number. Ratios and resolutions list only what the model can make\n- Sound for videos is now a switch\n- When Zhiying makes a video, it follows the time marks in your prompt. Without any, it picks a length that fits the content and tells you\n- MiniMax H3 on Compshare works again after they renamed it. Seedance 2.6 and HappyWan are new. Refresh the models in Settings → Providers to see them\n- When a provider's key isn't on this computer, its models stay in the canvas model menu. Click one to enter the key\n- Dragging or clicking empty space on a canvas no longer opens the toolbar of text-selection tools such as Doubao, or copies a node by mistake",
+  "pub_date": "2026-12-26T17:38:56.890Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.1/Dreamhalo_mac-arm64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFNST2d0emFoS2x5V3pOb2RaQ0l5azBoTHlQdEgrTlJBTTUrTGpZWkw2SktoZldFMklBL3RsU2VhOFBQVkp5RzBSenM1T3ZMdDN5c3dtczg3Uy83clFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgyODk3CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjAuMQo2K01RdmRtSjhQOFhmeUhkU0YxMG1wak5TalkxemhYR01UM0lzamtIUTRlWUsvMERMQlBpNzE3SDF0eWVza1BjUzM4Y1ZQbVlYSnZPWlJ6VUZHUFhBdz09Cg==",
-      "size": 45461290,
-      "sha256": "c77a9b65ace9c05b86b59f5fbe0079163c729da7a0cea40db24ae79a410bcc20"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.3/Dreamhalo_mac-arm64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGZiUndwWjczRDF3bVREb0Vpcm9YY2ZSaCtJNWJ1MkVBT2lCOG8wbVVVQTNDU0VmeURrY0tGUjRTQ21Ta1dTVzZmR3l6WWhHaGU1aHdZMFRJMVVKbkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzA2NzM2CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjAuMwpZYTB2SFh3aHM1azVBb1R1aDBuRHhla1dVa1lCZWkvZktZWlQrbkxNa010Tzl1bU9ISzAwZDBMcXhoTDYwY3dpd0NIcHdCMFlmaFZEVXNEWnBtUjZCZz09Cg==",
+      "size": 45983544,
+      "sha256": "e34a5eb73db8ac53fb7613372f80edddb2440de5b4a622bff998fd124dd426fc"
     },
     "windows-x86_64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.1/Dreamhalo_windows-x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFhOZXJlQmxOZ3pqeDVnc0ZQWnNtaWt4c256b04zN2J6SzRvZkFaS1N5ZHZteWdXZjZrQlhHd3FIWjRZS2JSeldSU1o0K0hLZDdhL05ITWFpTW1Janc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgzMDkwCWZpbGU66YCg5qKm6IixXzEuMC4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMQp4VUZNZjNTVDNlMm0yM1NPY0R1ai8vb1pBNUtMT05UcjVxc3Nvc2haUndTR054cmU5TUkwbEprUGtXdkR5T0VGZVlpWnQ0Z2hTUnVqTWNPYlpQcGxBUT09Cg==",
-      "size": 48509810,
-      "sha256": "c6f6e05951a11e930f1a6fb10e5ccccee0d2569ef32aebcbf9326fa869512caa"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.3/Dreamhalo_windows-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGRsclVBZEIzblEzaXVEY0hEbElUaCtDSFBkazFHTDJweCt1WEJFZmtWWWg3Z2N5TGpiZTB1aTZqdTFaNWpKcitXSlNRc3Z3cFQvNWE1eG1jRXoyZHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzA2NzI2CWZpbGU66YCg5qKm6IixXzEuMC4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMwp0TWtxdHhBdGJBVFI1SUVySzExZUZlbzc5cmVlK0s0YlE1NVl4Tm9nYUk2cWhCa0pCeWpTell0TUlVZTlZQ0xLZEZCdGdLcU9pRnc1OHE0YmZjSmlDdz09Cg==",
+      "size": 51296252,
+      "sha256": "4a659b64b58f8d81c20f1245e85ffa60569158b804999895f51c5b269f09ca68"
     }
   }
 }
