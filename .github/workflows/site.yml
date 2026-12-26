@@ -1,0 +1,38 @@
+# 把网页和最新一版的安装包一起放到 zaomengcang.top：国内不开代理常常连不上 github.com，安装包得从自己的网址下。
+# 这份由造梦舱仓库的 scripts/release site 放到 .github/workflows/，要改去那边的 docs/下载页/site.yml。
+name: 网站
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 放进最新一版的安装包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site/download
+          rsync -a --exclude .git --exclude .github --exclude _site ./ _site/
+          gh release download --repo "$GITHUB_REPOSITORY" --dir _site/download \
+            --pattern Dreamhalo_mac-arm64.dmg --pattern Dreamhalo_windows-x64-setup.exe
+          ls -l _site/download
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deployment

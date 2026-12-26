@@ -6,7 +6,7 @@
 
 **[打开下载页](https://zaomengcang.top)**，里面有第一次打开怎么点、装好以后怎么用。
 
-也可以直接下载最新的一版：[Mac 版](https://github.com/JeremyLiaoZY/dreamhalo/releases/latest/download/Dreamhalo_mac-arm64.dmg)（M 系列芯片，macOS 11 以上）、[Windows 版](https://github.com/JeremyLiaoZY/dreamhalo/releases/latest/download/Dreamhalo_windows-x64-setup.exe)（Windows 10、11，64 位）。
+也可以直接下载最新的一版：[Mac 版](https://zaomengcang.top/download/Dreamhalo_mac-arm64.dmg)（M 系列芯片，macOS 11 以上）、[Windows 版](https://zaomengcang.top/download/Dreamhalo_windows-x64-setup.exe)（Windows 10、11，64 位）。
 
 有问题，或者想要激活码：help@zaomengcang.top
 
