@@ -213,8 +213,7 @@ if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers
           <details><summary>我的图和对话存在哪？</summary><p>都在你自己的电脑上。出图的时候，只有这一次要用的图和那句话会发给你选的服务。</p></details>
           <details><summary>怎么更新？</summary><p>有新版时，右上角会出现“更新”，点一下，换好自己打开。对话、图和画布都不动。Mac 更新后，系统可能再问一次钥匙串和麦克风的权限，点“允许”。</p></details>
           <details><summary>换电脑怎么办？</summary><p>旧电脑上点“设置 → 备份”，存到移动硬盘或 U 盘。新电脑第一次打开时，点“从旧电脑搬过来”，选那个文件夹。Key 不在备份里，要重新贴一次。</p></details>
-          <details><summary>生成失败了怎么办？</summary><p>打开“设置 → 任务记录”，点那一条，里面写着原因。看不懂就截个图，发到下面的邮箱。</p></details>
-          <p class="write">没找到答案，或者想要激活码？写信到<button class="mail" type="button" data-copy>help@zaomengcang.top</button></p>
+          <details><summary>生成失败了怎么办？</summary><p>打开“设置 → 任务记录”，点那一条，里面写着原因。看不懂就截个图，发到页面最下面的邮箱。</p></details>
         </div>
       </div>
     </div>
@@ -239,6 +238,9 @@ if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers
   </section>
 </main>
 
-<footer><div class="wrap">造梦舱 Dreamhalo。内置的 FFmpeg 按 LGPL 使用，源码包和编译脚本<a href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest">跟每一版放在一起</a>。</div></footer>
+<footer><div class="wrap foot">
+  <p>造梦舱 Dreamhalo。内置的 FFmpeg 按 LGPL 使用，源码包和编译脚本<a href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest">跟每一版放在一起</a>。</p>
+  <p class="write"><span>没找到答案，或者想要激活码？</span><span>写信到<button class="mail" type="button" data-copy>help@zaomengcang.top</button></span></p>
+</div></footer>
 </body>
 </html>

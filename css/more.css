@@ -88,7 +88,9 @@ body[data-sky="plum"] .ask h2, body[data-sky="rose"] .ask h2 { color: #fff; }
 .ask summary::after { content: ""; flex: none; width: 11px; height: 11px; margin-top: 8px; border: solid var(--red); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .35s var(--out); }
 .ask details[open] summary::after { transform: translateY(5px) rotate(225deg); }
 .ask details p { max-width: 42em; padding-bottom: 22px; color: var(--soft); }
-.ask .write { padding: 22px 0 20px; border-top: 1px solid #f0e2da; }
+.foot { display: flex; flex-wrap: wrap-reverse; justify-content: space-between; align-items: baseline; gap: 14px 40px; }
+.foot .write { font-size: 16px; color: var(--ink); }
+.foot .write span { display: inline-block; }
 
 .end { min-height: 100svh; display: grid; justify-items: center; align-content: start; padding: calc(12svh + min(34svh, 58vw) * 1.38 + 5svh) 20px 5svh; text-align: center; }
 .end .over { min-width: 0; max-width: 100%; }

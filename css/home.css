@@ -30,7 +30,7 @@ body[data-top="dusk"] .hero .btn:not(.main) { background: rgba(255, 255, 255, .2
 /* 和首页叠在一起，从最上面就停着，这样照片能在首页还没走时飘上来 */
 .stage { position: relative; height: 522svh; margin-top: -195svh; overflow-x: clip; }
 .layer { position: sticky; top: 0; height: 100svh; }
-.layer.back { z-index: 1; overflow: hidden; }
+.layer.back { z-index: 1; overflow: hidden; pointer-events: none; } /* 从首页就铺着，别挡住点太阳 */
 .layer.front { z-index: 3; margin-top: -100svh; pointer-events: none; clip-path: inset(-120svh -50vw 0); } /* 影子别漏到下一段 */
 .steps { position: absolute; z-index: 6; left: 50%; top: 20px; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 22px; background: rgba(255, 252, 248, .86); list-style: none; font-size: 15px; white-space: nowrap; opacity: 0; transition: opacity .4s; }
 .steps.on { opacity: 1; }
