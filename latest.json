@@ -1,20 +1,20 @@
 {
-  "version": "1.0.3",
-  "notes": "- 电脑上早就装好的本地模型能直接接进来：打开“设置 → 本地模型”，Ollama、LM Studio 里的对话模型点一下就能用；ComfyUI 会列出你跑通过的工作流，接上一条就多一个能选的模型，你自己调好的设置都不动\n- 修好了用本地模型生成视频时，算完了却存不下来的问题\n- 画布上视频的时长改成了滑块，能拖几秒跟着模型走，比如 Seedance 2.5 是 4 到 30 秒；也可以直接打数字。比例和分辨率只列这个模型能出的\n- 视频带不带声音改成了开关\n- 让织映出视频时，提示词里标了时间就照它的长度出；没标的，织映按内容定几秒，并告诉你\n- 优云智算的 MiniMax H3 又能用了（它那边改了名字），并加上 Seedance 2.6 和 HappyWan。到“设置 → 服务商”里刷新一下模型就会出现\n- 服务商的 Key 不在这台电脑上时，它的模型照样列在画布的模型菜单里，点了就去填\n- 在画布上拖动、按空白处，不再弹出豆包这类划词工具的工具条，也不会误拷节点",
-  "notesEn": "- Use the local models you already have. Open Settings → Local Models: chat models in Ollama and LM Studio connect with one click, and ComfyUI lists the workflows you've run. Connect one and it becomes a model you can pick, with your own tuning left as it is\n- Fixed videos made by local models failing to save after they finished\n- Video length on canvases is now a slider that follows the model, such as 4 to 30 seconds for Seedance 2.5. You can also type a number. Ratios and resolutions list only what the model can make\n- Sound for videos is now a switch\n- When Zhiying makes a video, it follows the time marks in your prompt. Without any, it picks a length that fits the content and tells you\n- MiniMax H3 on Compshare works again after they renamed it. Seedance 2.6 and HappyWan are new. Refresh the models in Settings → Providers to see them\n- When a provider's key isn't on this computer, its models stay in the canvas model menu. Click one to enter the key\n- Dragging or clicking empty space on a canvas no longer opens the toolbar of text-selection tools such as Doubao, or copies a node by mistake",
-  "pub_date": "2026-12-26T17:38:56.890Z",
+  "version": "1.0.4",
+  "notes": "- 付过钱的结果不再白丢：下载断了会自己接着下；服务商那边已经做好的，点“取回”就拿回来，不再收费\n- 断网、被限流、硬盘快满时先停下等一等，不再一连串失败\n- 生成的时候电脑不会自己睡着；有收不回来的结果时，退出前会先问你一句\n- 画布上图片可以直接选 9:16、16:9 这些比例；尺寸打完字不按回车也算数\n- 用中转站出图，选竖图不会再给成横图\n- 画布上误删又撤销，结果会跟着回来；涂到一半误点外面，先问你要不要留着\n- 模型没开通时直接给“去开通”，开通后点“重试”就能用\n- 连中转站时，地址少写了 /v1 会自动补上；余额不足会照实告诉你\n- 短剧还没写剧本、没出视频时，一个按钮就能回到该做的那一步\n- 还没激活的，在激活窗里就能去拿激活码\n- iPhone 的照片在 Windows 上也能看、能用了\n- Windows：换新版直接装就行，作品都留着；按 Delete 就能删选中的资产；能接上从商店装的 Claude 桌面版\n- Mac：更新后系统会问能不能用你存的 Key，输入开机密码，点“始终允许”就好；等你点的时候应用不会再卡住不动",
+  "notesEn": "- Results you paid for no longer get lost. Interrupted downloads pick up where they left off, and anything your provider has already finished comes back when you choose Retrieve, at no extra charge\n- When you're offline, rate limited or almost out of disk space, the app waits instead of failing over and over\n- Your computer stays awake while something is generating. If quitting would lose a result, the app asks first\n- Pick ratios such as 9:16 and 16:9 for images on canvases. A size you type counts even if you don't press Return\n- Relays now return the shape you picked instead of a landscape image every time\n- Undo a deleted node on a canvas and its result comes back too. Clicking outside a half-painted mask asks before throwing it away\n- If a model isn't enabled on your account, a button takes you to the page where you enable it. Then just try again\n- Relay addresses missing /v1 are completed for you, and running out of balance is reported as exactly that\n- In Drama, steps with nothing in them yet have a button that takes you to the step to do first\n- Get an activation code right from the activation window\n- iPhone photos now work on Windows\n- Windows: install the new version right over the old one and keep your work, press Delete to remove selected assets, and connect Claude Desktop from the Store\n- Mac: after updating, macOS asks whether the app may use your saved keys. Enter your login password and choose Always Allow. The app no longer freezes while it waits",
+  "pub_date": "2026-12-27T00:01:40.905Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.3/Dreamhalo_mac-arm64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGZiUndwWjczRDF3bVREb0Vpcm9YY2ZSaCtJNWJ1MkVBT2lCOG8wbVVVQTNDU0VmeURrY0tGUjRTQ21Ta1dTVzZmR3l6WWhHaGU1aHdZMFRJMVVKbkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzA2NzM2CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjAuMwpZYTB2SFh3aHM1azVBb1R1aDBuRHhla1dVa1lCZWkvZktZWlQrbkxNa010Tzl1bU9ISzAwZDBMcXhoTDYwY3dpd0NIcHdCMFlmaFZEVXNEWnBtUjZCZz09Cg==",
-      "size": 45983544,
-      "sha256": "e34a5eb73db8ac53fb7613372f80edddb2440de5b4a622bff998fd124dd426fc"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.4/Dreamhalo_mac-arm64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGF2dnQxUnR1WlZLYmxrYW9HV2IyNmt0NTZIbGhzNDNrN21zbEl1YzVMQlorWTVFUVNQNnFnOEZvTXNncVByYmxwRklGNWFVNEo4K2lJYmhDQllEdmdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzI5NzAwCWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjAuNApOSUZ1MkF2aDlCNE5xdHA0ZnlZNTVKQlRoWWpEUXhSOWl3WkNTYmNMRi9oU0Q0cy80WDU0MFRMZWNRYlNLNXF3cWt1YWp6aUwvMFd0ZE1UOTZ0YVhDdz09Cg==",
+      "size": 43881019,
+      "sha256": "c0e0e278d2d01301e33960938e2183e58601199570e2510e07a433f6ec28f46f"
     },
     "windows-x86_64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.3/Dreamhalo_windows-x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGRsclVBZEIzblEzaXVEY0hEbElUaCtDSFBkazFHTDJweCt1WEJFZmtWWWg3Z2N5TGpiZTB1aTZqdTFaNWpKcitXSlNRc3Z3cFQvNWE1eG1jRXoyZHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzA2NzI2CWZpbGU66YCg5qKm6IixXzEuMC4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMwp0TWtxdHhBdGJBVFI1SUVySzExZUZlbzc5cmVlK0s0YlE1NVl4Tm9nYUk2cWhCa0pCeWpTell0TUlVZTlZQ0xLZEZCdGdLcU9pRnc1OHE0YmZjSmlDdz09Cg==",
-      "size": 51296252,
-      "sha256": "4a659b64b58f8d81c20f1245e85ffa60569158b804999895f51c5b269f09ca68"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.0.4/Dreamhalo_windows-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFgxOW8vUmgzTUtlQ0pwcXdLR1lnQmdYVitwSy8zQkZ5czRCcFRUZjFuc3ZiNG5Ua0pDR1JIaXZaS0ducXhiQ1NvVlFIcU5TbEtVQ1cvcU9OckZESFFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzI5NjgyCWZpbGU66YCg5qKm6IixXzEuMC40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNApmWTN3N1Rjd2lpMUtUMkh1WC9ORndGSngyMVNyd1I2ZHA1aCtjK0w2VDRrUkFwU0cxK29sR1BucEtvMHVYWnJrdkFkTjdSQnk4ZTVIcTZHVlBOL25DZz09Cg==",
+      "size": 51352718,
+      "sha256": "96af844cc43ec9ff47702e9c6fd2e05a95d2e9d448e49a99baf3fc138bd10051"
     }
   }
 }
