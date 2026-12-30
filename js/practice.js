@@ -29,7 +29,7 @@
     pane("smart").classList.toggle("open", Boolean(step.open));
     for (const el of desk.querySelectorAll("button")) el.tabIndex = el.closest(".pane").classList.contains("on") ? 0 : -1;
     target = step.hit ? $(step.hit, desk) : $("img", pane("done"));
-    tell.textContent = step.say;
+    tell.textContent = Site.say(step.say);
     count.textContent = `${index + 1} / ${steps.length}`;
     again.hidden = index < steps.length - 1;
     for (const button of document.querySelectorAll(".which button")) button.setAttribute("aria-pressed", button.dataset.which === which);
@@ -48,7 +48,7 @@
     if (button === target) return button.id === "app-icon" ? drop() : next();
     for (const [query, words] of Object.entries(step.not ?? {})) {
       if (!button.matches(query)) continue;
-      tell.textContent = words;
+      tell.textContent = Site.say(words);
       const shaken = button.closest(".pane");
       shaken.classList.remove("shake");
       void shaken.offsetWidth;
@@ -102,7 +102,7 @@
       else {
         icon.style.transition = "transform .4s";
         icon.style.transform = "";
-        tell.textContent = "再往右一点，放到“应用程序”上面。";
+        tell.textContent = Site.say("再往右一点，放到“应用程序”上面。");
       }
     };
     icon.addEventListener("pointermove", move);

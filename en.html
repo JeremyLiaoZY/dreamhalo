@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dreamhalo: Love it? Make it yours.</title>
+<meta name="description" content="Save the pictures and videos you love, write one line, and make your own from them. For Mac and Windows.">
+<meta property="og:title" content="Dreamhalo: Love it? Make it yours.">
+<meta property="og:description" content="Save the pictures and videos you love, write one line, and make your own from them.">
+<meta property="og:image" content="https://zaomengcang.top/img/cover-en.png">
+<link rel="alternate" hreflang="zh-CN" href="https://zaomengcang.top/">
+<link rel="alternate" hreflang="en" href="https://zaomengcang.top/en">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="font/serif.css?v=85b4fe1b">
+<link rel="stylesheet" href="css/base.css?v=85b4fe1b">
+<link rel="stylesheet" href="css/home.css?v=85b4fe1b">
+<link rel="stylesheet" href="css/more.css?v=85b4fe1b">
+<link rel="stylesheet" href="css/board.css?v=85b4fe1b">
+<link rel="stylesheet" href="css/own.css?v=85b4fe1b">
+<script async src="js/count.js?v=85b4fe1b"></script>
+<script defer src="js/ribbon.js?v=85b4fe1b"></script>
+<script defer src="js/data.js?v=85b4fe1b"></script>
+<script defer src="js/en.js?v=85b4fe1b"></script>
+<script defer src="js/main.js?v=85b4fe1b"></script>
+<script defer src="js/arrive.js?v=85b4fe1b"></script>
+<script defer src="js/stage.js?v=85b4fe1b"></script>
+<script defer src="js/board.js?v=85b4fe1b"></script>
+<script defer src="js/own.js?v=85b4fe1b"></script>
+<script defer src="js/practice.js?v=85b4fe1b"></script>
+</head>
+<body data-sky="morning" data-top="morning">
+<script>
+if (!sessionStorage.getItem("opened") && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.body.classList.add("opening");
+  document.body.dataset.sky = "night";
+  setTimeout(() => {
+    if (window.Site) return;
+    document.body.classList.remove("opening");
+    document.body.dataset.sky = "morning";
+  }, 5000);
+}
+</script>
+<div class="sky" aria-hidden="true"><i class="night"></i><i class="morning"></i><i class="noon"></i><i class="dusk"></i><i class="plum"></i><i class="rose"></i></div>
+<div class="sun"><button type="button" aria-label="Click the sun to change the sky"></button></div>
+<canvas id="ribbon" aria-hidden="true"></canvas>
+<nav class="nav" aria-label="Site">
+  <a class="aside lang" href="index.html" lang="zh-CN">中文</a>
+  <a class="aside" href="en-guide.html">How to use</a>
+  <a class="get-it" href="#get">Download</a>
+</nav>
+
+<main>
+  <section class="hero"><div class="pin">
+    <div class="say-name"><svg class="name" viewBox="-8 117 354 70" role="img" aria-label="Dreamhalo"><g transform="translate(1 117.8) scale(0.555)"><g fill="none" stroke="currentColor" stroke-width="15.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" transform="translate(0 0)" d="M0 27V100H22A36.5 36.5 0 0 0 22 27Z"/><path pathLength="1" transform="translate(82.5 0)" d="M0 48V100M0 74C0 58 9 48 23 48"/><path pathLength="1" transform="translate(119.5 0)" d="M1 74H54A27 27 0 1 0 47 92"/><path pathLength="1" transform="translate(197.5 0)" d="M27 46A27 27 0 1 1 27 100A27 27 0 1 1 27 46ZM54 48V100"/><path pathLength="1" transform="translate(278.5 0)" d="M0 48V100M0 68A18.5 20 0 0 1 37 68V100M37 68A18.5 20 0 0 1 74 68V100"/><path pathLength="1" transform="translate(379.5 0)" d="M0 22V100M0 70A22.5 22 0 0 1 45 70V100"/><path pathLength="1" transform="translate(448.5 0)" d="M27 46A27 27 0 1 1 27 100A27 27 0 1 1 27 46ZM54 48V100"/><path pathLength="1" transform="translate(529.5 0)" d="M0 22V100"/><path pathLength="1" transform="translate(554.5 0)" d="M27 46A27 27 0 1 1 27 100A27 27 0 1 1 27 46Z"/></g></g></svg></div>
+    <div class="say-get">
+      <h1>Love it? Make it yours.</h1>
+      <p class="what"><span>Save the pictures and videos you love,</span> <span>write one line,</span> <span>and make your own from them.</span></p>
+      <div class="btns pc">
+        <a class="btn" data-os="mac" href="download/Dreamhalo_mac-arm64.dmg">Download for Mac</a>
+        <a class="btn" data-os="win" href="download/Dreamhalo_windows-x64-setup.exe">Download for Windows</a>
+      </div>
+      <p class="need pc">Mac: Apple silicon, macOS 11 or later. Windows: 10 or 11.</p>
+      <div class="on-phone">
+        <p>Dreamhalo runs on a computer. Send yourself the link and open it there.</p>
+        <div class="btns"><button class="btn main" type="button" data-send>Send the link</button></div>
+        <p class="url"></p>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Click me for another sky</p>
+  </div></section>
+
+  <section class="stage" id="demo" aria-label="How to use Dreamhalo">
+    <div class="layer back">
+      <div class="pick">
+        <img class="photo dim" alt="">
+        <img class="photo clear" alt="">
+        <img class="photo new" alt="">
+        <div class="origin"><img alt=""></div>
+      </div>
+    </div>
+    <div class="layer front">
+      <ol class="steps"><li>Save</li><li>Circle</li><li>Say</li><li>Done</li></ol>
+      <div class="gather">
+        <div class="head">
+          <h2><span>Love something?</span> <span>Save it.</span></h2>
+          <p>Pictures and videos both work. <span>Dreamhalo sees what makes them good.</span></p>
+        </div>
+        <div class="window" aria-hidden="true">
+          <div class="bar"><span><b>Home</b><b class="now">Inspiration</b><b>Canvas</b><b>Short drama</b><b>Apps</b><b>Assets</b></span></div>
+          <div class="search">Search, or paste a link to save it</div>
+          <div class="add"><b>My Style</b><b>Save</b></div>
+          <div class="sorts"><b class="now">All</b><b>Images</b><b>Videos</b><b>Prompts</b><b>Favorites</b></div>
+        </div>
+      </div>
+      <div class="zoom" aria-hidden="true"><img src="img/pick/sea.webp" alt=""></div>
+      <div class="look" role="dialog" aria-label="What Dreamhalo saw in it">
+        <figure><img alt=""></figure>
+        <div class="text">
+          <p class="why"></p>
+          <dl>
+            <dt>Color</dt><dd class="colors"></dd>
+            <dt>Light</dt><dd data-part="light"></dd>
+            <dt>Composition</dt><dd data-part="frame"></dd>
+            <dt>One trick to borrow</dt><dd data-part="tip"></dd>
+          </dl>
+          <p class="note">Dreamhalo worked all this out by itself. Translated from Chinese.</p>
+        </div>
+        <button class="close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="touch"></div>
+      <div class="tag" aria-hidden="true"></div>
+      <div class="ask-box">
+        <h2><span>Love one part of it?</span> <span>Circle it.</span></h2>
+        <div class="albums"></div>
+        <div class="chips"></div>
+        <div class="row"><p class="line empty" aria-live="polite"></p><button class="go" type="button">Start</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part board" id="canvas">
+    <div class="table">
+      <div class="words">
+        <h2><span>One picture,</span> <span>a whole scene.</span></h2>
+        <p class="lead">Pick one you love. Dreamhalo thinks up six shots from it and lays them out on the canvas. Don't like one? Redo just that one.  <span class="by-hand">Wrong order? Drag to swap.</span></p>
+      </div>
+      <img class="first" src="img/board/first.webp" alt="The original: at dusk, she leans down to set a lantern on the river" loading="lazy">
+      <svg class="stems" aria-hidden="true"></svg>
+      <ol class="strip">
+        <li class="shot"><div><img src="img/board/1.webp" alt="A stone bridge at dusk, lanterns drifting through its arch, a small boat waiting beyond" loading="lazy" draggable="false"></div><b>1</b></li>
+        <li class="shot"><div><img src="img/board/2.webp" alt="She holds a freshly lit lantern to her chest" loading="lazy" draggable="false"></div><b>2</b></li>
+        <li class="shot"><div><img src="img/board/3.webp" alt="Her fingers let go and the lantern settles on the water" loading="lazy" draggable="false"></div><b>3</b></li>
+        <li class="shot"><div><img src="img/board/4.webp" alt="She looks up at the lanterns drifting away" loading="lazy" draggable="false"></div><b>4</b></li>
+        <li class="shot"><div><img src="img/board/5.webp" alt="Seen from the bridge, the boat is surrounded by lanterns" loading="lazy" draggable="false"></div><b>5</b></li>
+        <li class="shot"><div><img src="img/board/6.webp" alt="She stands at the bow as the lanterns form a ribbon of light under the bridge" loading="lazy" draggable="false"></div><b>6</b></li>
+      </ol>
+      <p class="try" aria-hidden="true"></p>
+    </div>
+  </section>
+
+  <section class="part own" id="own">
+    <div class="wrap">
+      <h2>Let your own computer make it.</h2>
+      <p class="lead">Models that make pictures and video can run on your own computer too. Pick one and click Install. Once it's downloaded, it's ready. No ComfyUI, no nodes to wire up, nobody else to pay.</p>
+    </div>
+    <div class="scene">
+      <picture><source media="(max-width: 760px)" srcset="img/own/desk-phone.webp"><img class="photo" src="img/own/desk.webp" width="1448" height="1086" alt="A desk in morning light with a large screen, a cat asleep on one side and a few poppies in a vase on the other" loading="lazy"></picture>
+      <img class="front cat" src="img/own/cat.webp" alt="" loading="lazy">
+      <img class="front poppy" src="img/own/poppy.webp" alt="" loading="lazy">
+      <div class="screen"><div>
+        <h3>Local Models</h3>
+        <p class="machine">This computer: RTX 4090 (24 GB video memory), 64 GB memory</p>
+        <ul class="models">
+          <li data-gb="18.2" data-kind="Image"><span class="kind">Image</span><div class="model"><b>Qwen-Image 2512</b><span>Posters and menus full of text</span></div><span class="size">18.2 GB</span><button type="button" aria-label="Install Qwen-Image 2512">Install</button></li>
+          <li data-gb="10.5" data-kind="Video"><span class="kind">Video</span><div class="model"><b>Wan 2.2 5B</b><span>Clips from words or a picture</span></div><span class="size">10.5 GB</span><button type="button" aria-label="Install Wan 2.2 5B">Install</button></li>
+          <li data-gb="32.9" data-kind="Chat"><span class="kind">Chat</span><div class="model"><b>Qwen4 35B<i>Recommended</i></b><span>Copy, ideas, reading pictures</span></div><span class="size">32.9 GB</span><button type="button" aria-label="Install Qwen4 35B">Install</button></li>
+        </ul>
+        <p class="said" aria-live="polite">Try it: click Install.</p>
+      </div></div>
+    </div>
+    <div class="wrap fine">
+      <p>Find them in Settings → Models → This computer. Which ones run depends on your machine, and Dreamhalo tells you before you install. For pictures, a Mac with 16 GB of memory (macOS 26 or later) or a Windows PC with 8 GB of video memory is enough. Video asks more of the graphics card: 16 GB of video memory is comfortable, and Macs are much slower. Each model has its own license.</p>
+    </div>
+  </section>
+
+  <section class="part practice" id="open">
+    <div class="wrap">
+      <div class="over">
+        <h2><span>The first time you open it:</span> <span>practice here first.</span></h2>
+        <p class="lead">The installer isn't signed with a paid Apple or Microsoft developer certificate, so your system stops it the first time. A few clicks get you through, and only once. Please download it from this site only.</p>
+        <div class="which" role="group" aria-label="Your computer"><button type="button" data-which="mac">Mac</button><button type="button" data-which="win">Windows</button></div>
+        <div class="tell"><p aria-live="polite"></p><span></span><button type="button" hidden>Practice again</button></div>
+      </div>
+      <div class="desk">
+        <div class="pane" data-pane="dmg">
+          <div class="bar"><i></i><i></i><i></i><b>Dreamhalo</b></div>
+          <div class="body drag"><button class="icon" type="button" id="app-icon"><img src="img/icon.png" alt="" draggable="false">Dreamhalo</button><span class="arrow" aria-hidden="true">→</span><div class="icon" id="app-folder"><div class="folder"></div>Applications</div></div>
+        </div>
+        <div class="pane" data-pane="apps">
+          <div class="bar"><i></i><i></i><i></i><b>Applications</b></div>
+          <div class="body drag"><button class="icon" type="button" id="app-open"><img src="img/icon.png" alt="" draggable="false">Dreamhalo</button></div>
+        </div>
+        <div class="pane alert" data-pane="alert">
+          <div class="body"><img src="img/icon.png" alt=""><b>“Dreamhalo” Not Opened</b><p>Apple could not verify it is free of malware.</p><button class="key blue" type="button" id="alert-ok">Done</button><button class="key" type="button" id="alert-trash">Move to Trash</button></div>
+        </div>
+        <div class="pane settings" data-pane="settings">
+          <div class="bar"><i></i><i></i><i></i><b>Privacy & Security</b></div>
+          <div class="body"><h4>Security</h4><div class="line off"><span>Allow applications from</span> <span>App Store & Known Developers</span></div><div class="line"><span>“Dreamhalo” was blocked to protect your Mac.</span><button class="key" type="button" id="open-anyway">Open Anyway</button></div></div>
+        </div>
+        <div class="pane alert" data-pane="password">
+          <div class="body"><img src="img/icon.png" alt=""><b>Open “Dreamhalo”?</b><p>On your Mac, this is where you enter your login password.</p><button class="key blue" type="button" id="password-ok">OK</button></div>
+        </div>
+        <div class="pane" data-pane="file">
+          <div class="bar"><b>Downloads</b></div>
+          <div class="body drag"><button class="icon" type="button" id="file-open"><img src="img/icon.png" alt="" draggable="false">Dreamhalo_windows-x64-setup</button></div>
+        </div>
+        <div class="pane smart" data-pane="smart">
+          <div class="body"><h4>Windows protected your PC</h4><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><button class="more" type="button" id="smart-more">More info</button><p class="detail">App: Dreamhalo_windows-x64-setup.exe<br>Publisher: Unknown publisher</p><div class="foot"><button class="key run" type="button" id="smart-run">Run anyway</button><button class="key" type="button" id="smart-no">Don't run</button></div></div>
+        </div>
+        <div class="pane setup" data-pane="setup">
+          <div class="bar"><b>Dreamhalo Setup</b></div>
+          <div class="body"><h4>Welcome to Dreamhalo Setup</h4><p>Click Next to continue.</p><div class="foot"><button class="key blue" type="button" id="setup-next">Next</button></div></div>
+        </div>
+        <div class="pane done" data-pane="done">
+          <div class="body"><img src="img/icon.png" alt=""><h4>It's open.</h4></div>
+        </div>
+      </div>
+      <div class="over">
+        <details class="plain" data-for="mac">
+          <summary>Don't see Open Anyway?</summary>
+          <p>It only shows for an hour after you double-click Dreamhalo. Double-click it again, then go back to Privacy & Security.</p>
+        </details>
+        <details class="plain" data-for="win" hidden>
+          <summary>Don't see Run anyway?</summary>
+          <p>Then you're seeing Smart App Control, a stricter guard in Windows 11 that can't make an exception for one app. The only way is to turn it off: Windows Security → App & browser control → Smart App Control → Off. It will then stop blocking other unsigned apps too, so if that bothers you, hold off for now.</p>
+        </details>
+        <details class="plain">
+          <summary>Read the steps instead</summary>
+          <div class="two">
+            <div>
+              <h3>Mac</h3>
+              <ol>
+                <li>Open the downloaded file and drag Dreamhalo into Applications.</li>
+                <li>Double-click Dreamhalo. When the system says it can't verify it, click Done, not Move to Trash.</li>
+                <li>Open System Settings → Privacy & Security, scroll down to Security, click Open Anyway and enter your login password.</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Windows</h3>
+              <ol>
+                <li>Double-click the downloaded file. When “Windows protected your PC” appears, click More info, then Run anyway.</li>
+                <li>Keep clicking Next until it's installed.</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wrap">
+      <i class="perch" data-perch="noon 0 0.62" aria-hidden="true"></i>
+      <div class="over">
+        <h2><span>Installed?</span> <span>Follow along once.</span></h2>
+        <div class="lessons">
+          <a href="en-guide.html#connect"><img src="img/tile/train.webp" alt="" loading="lazy"><span><b>1</b>Connect a service that makes pictures</span></a>
+          <a href="en-guide.html#first"><img src="img/tile/lane.webp" alt="" loading="lazy"><span><b>2</b>Write one line, get your first picture</span></a>
+          <a href="en-guide.html#collect"><div><img src="img/tile/poppy.webp" alt="" loading="lazy"><img src="img/tile/stairs.webp" alt="" loading="lazy"><img src="img/tile/dance.webp" alt="" loading="lazy"><img src="img/tile/paper.webp" alt="" loading="lazy"><img src="img/tile/dune.webp" alt="" loading="lazy"></div><span><b>3</b>Save what you love to Inspiration</span></a>
+          <a href="en-guide.html#plugin"><img src="img/tile/net.webp" alt="" loading="lazy"><span><b>4</b>Add the extension, save as you browse</span></a>
+          <a href="en-guide.html#borrow"><img src="img/pick/lane-bowl.webp" alt="" loading="lazy"><span><b>5</b>Borrow from one picture</span></a>
+          <a href="en-guide.html#canvas"><img src="img/pick/lane-reed.webp" alt="" loading="lazy"><span><b>6</b>Keep going on the canvas</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part ask" id="help">
+    <div class="wrap">
+      <i class="perch" data-perch="plum 1 0.7" aria-hidden="true"></i>
+      <div class="over">
+        <h2>You might be wondering</h2>
+        <div class="sheet">
+          <details><summary>Does it work right after I install it?</summary><p>Yes. Your first 20 generations are free, including ones made by models on your own computer. If you like it, click “… free left” at the top right of the app to activate. One activation covers 2 computers. For now it can only be paid with Alipay.</p></details>
+          <details><summary>What if I can't write prompts?</summary><p>One plain sentence is enough. Dreamhalo fills in the detail before it makes anything. For more, add the Zaomeng Skill that comes with the app in Settings → Skills. It knows shot planning, camera moves and how each model likes to be asked. It's written in Chinese, but you never have to read it.</p></details>
+          <details><summary>Do pictures cost extra?</summary><p>It depends on who makes them. With your own account at a service like OpenAI or Google, they bill you directly; Dreamhalo never handles it and adds nothing on top. With <a href="#own">a model on your own computer</a>, there's nobody else to pay.</p></details>
+          <details><summary>Where are my pictures and chats kept?</summary><p>All on your own computer. When an online service makes a picture, it only gets the pictures and words needed for that one. With a model on your own computer, nothing is sent out.</p></details>
+          <details><summary>How do updates work?</summary><p>When there's a new version, “Update” appears at the top right. Click it, and the app updates and reopens by itself. Your chats, pictures and canvases stay as they are. After an update, a Mac may ask again about the keychain and microphone; click Allow.</p></details>
+          <details><summary>What if I change computers?</summary><p>On the old computer, go to Settings → Backup and save to an external drive. The first time you open Dreamhalo on the new one, click “Move from my old computer” and choose that folder. Keys aren't in the backup, so enter them again, and activate again too.</p></details>
+          <details><summary>What if something fails?</summary><p>Open Settings → Task records and click the failed one to see why. If it doesn't make sense, send a screenshot to the address at the bottom of this page.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="get">
+    <i class="perch" data-perch="rose 1 0.86" aria-hidden="true"></i>
+    <div class="over">
+      <h2>It's morning again.</h2>
+      <h3>Start with something you love today.</h3>
+      <div class="btns pc">
+        <a class="btn" data-os="mac" href="download/Dreamhalo_mac-arm64.dmg">Download for Mac</a>
+        <a class="btn" data-os="win" href="download/Dreamhalo_windows-x64-setup.exe">Download for Windows</a>
+      </div>
+      <p class="need pc">Mac: Apple silicon, macOS 11 or later. Windows: 10 or 11.</p>
+      <div class="on-phone">
+        <p>Dreamhalo runs on a computer. Send yourself the link and open it there.</p>
+        <div class="btns"><button class="btn main" type="button" data-send>Send the link</button></div>
+        <p class="url"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot">
+  <p>Dreamhalo. The bundled FFmpeg is used under the LGPL; its source and build scripts <a href="https://github.com/JeremyLiaoZY/dreamhalo/releases/latest">come with every release</a>.</p>
+  <p class="write"><span>Didn't find an answer?</span> <span>Write to <button class="mail" type="button" data-copy>help@zaomengcang.top</button></span></p>
+</div></footer>
+</body>
+</html>

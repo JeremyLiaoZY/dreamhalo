@@ -29,7 +29,7 @@
       strip.style.top = `${line}px`;
       for (const one of shots) one.el.style.cssText = "--from: -40px";
       table.style.setProperty("--tall", `${line + strip.offsetHeight + 40}px`);
-      hint.textContent = "往左滑，看完六个";
+      hint.textContent = Site.say("往左滑，看完六个");
       Object.assign(hint.style, { left: `${W / 2}px`, top: `${line + strip.offsetHeight - 26}px` });
     } else {
       const start = Math.max(W * 0.345, W * 0.315 + 26), step = Math.min((W - 12 - start) / 7, 180), wide = step * 2 - 22; // 一排三张，两排错开半张
@@ -48,7 +48,7 @@
       });
       table.style.setProperty("--words", `${start + step}px`);
       table.style.setProperty("--tall", `${line + 58 + tall + 60}px`);
-      hint.textContent = "按住一张，拖拖看";
+      hint.textContent = Site.say("按住一张，拖拖看");
       Object.assign(hint.style, { left: `${ring.x}px`, top: `${line + 74}px` });
     }
     // 绸带的圈下面收成一个尖，照片下半截也长一点，边都藏在绸带底下

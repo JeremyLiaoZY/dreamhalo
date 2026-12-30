@@ -18,6 +18,9 @@
     glide: scrollY, // 滚到哪了，磨平过的：鼠标滚轮一格一格跳，画面不跟着跳
   });
 
+  // 脚本里要写到页面上的话：中文页原样，英文页查 en.js（scripts/build-site-english 从 docs/下载页/英文.json 生成）
+  Site.say = (words, parts = {}) => (window.EN?.[words] ?? words).replace(/\{(\w+)\}/g, (_, name) => parts[name]);
+
   // 一个占位的圆圈：绸带跟着它走
   Site.perch = (el, more = {}) => () => {
     const box = el.getBoundingClientRect(), r = box.width / 2;
@@ -194,25 +197,32 @@
     link.addEventListener("click", () => {
       const told = link.closest(".btns").nextElementSibling;
       told.classList.add("told");
-      told.innerHTML = '开始下载了。第一次打开，系统会拦一下，<a href="#open">先在这儿练一遍</a>。';
+      told.innerHTML = Site.say('开始下载了。第一次打开，系统会拦一下，<a href="#open">先在这儿练一遍</a>。');
       Site.learn?.(link.dataset.os);
     });
   }
-  const url = location.href.split(/[?#]/)[0].replace(/index\.html$/, "");
+  const url = location.href.split(/[?#]/)[0].replace(/(index)?\.html$/, "");
   for (const el of document.querySelectorAll(".url")) el.textContent = url.replace(/^https?:\/\/|\/$/g, "");
   for (const button of document.querySelectorAll("[data-send]")) {
     button.addEventListener("click", async () => {
       try {
-        if (navigator.share) await navigator.share({ title: "造梦舱", url });
+        if (navigator.share) await navigator.share({ title: Site.say("造梦舱"), url });
         else {
           await navigator.clipboard.writeText(url);
-          button.textContent = "网址复制好了，发给自己";
+          button.textContent = Site.say("网址复制好了，发给自己");
         }
       } catch (error) {
-        if (error.name !== "AbortError") button.textContent = "没发成，长按下面的网址复制";
+        if (error.name !== "AbortError") button.textContent = Site.say("没发成，长按下面的网址复制");
       }
     });
   }
+
+  // 自己换过语言的，以后都听他的，不再按浏览器猜（网页开头那一小段）
+  $(".lang")?.addEventListener("click", () => {
+    try {
+      localStorage.setItem("lang", "chosen");
+    } catch {}
+  });
 
   // 点邮箱就复制：很多人的电脑上没设写信的软件，点了 mailto 什么也不会发生
   for (const mail of document.querySelectorAll("[data-copy]")) {
@@ -221,7 +231,7 @@
     mail.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(address);
-        mail.textContent = "邮箱复制好了";
+        mail.textContent = Site.say("邮箱复制好了");
         clearTimeout(back);
         back = setTimeout(() => (mail.textContent = address), 1600);
       } catch {

@@ -45,3 +45,4 @@
   .guide .perch { display: none; }
   .words { padding: 8px 20px 24px; }
 }
+@media (min-width: 1001px) { :lang(en) .guide h1 { font-size: 34px; } } /* 英文一行长，和中文一样排成两行 */

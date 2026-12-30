@@ -1,20 +1,20 @@
 {
-  "version": "1.1.2",
-  "notes": "- 修好了点了打不开网页的按钮：“获取激活码”、去拿 Key 的链接、“关于”里的帮助和联系、图片和视频的来源链接，现在都会在浏览器里打开。以前点了没有反应\n- 浏览器真的打不开时，会告诉你网址，并替你复制好",
-  "notesEn": "- Fixed buttons that should open a web page but did nothing, such as Get a code, the links for getting a key, Help and contact in About, and the source links on images and videos. They now open in your browser\n- If your browser can't be opened, you'll see the address, already copied for you",
-  "pub_date": "2026-12-29T06:08:04.867Z",
+  "version": "1.1.3",
+  "notes": "- 新应用“写真”：放几张照片，说一句想拍成什么样，出来一整组，都是同一个人\n- 新应用“详情页长图”和“商品视频”：放几张商品照片就能做，字点着就改\n- 动效不用先有原片，说一句就做；还能做一分钟讲解片，配音、配乐、字幕都有\n- 导演台能“细搭”：站位和镜头摆满意了点一下，动作和场地都做成真的\n- 应用点开就能做：照片拖进来、粘贴，或者从资产库选\n- 海报和动效能跟织映说着改；海报上字多了也好排\n- 织映没做完不会停，断网、重开都自己接上；满意的做法能存成技能\n- 灵感库自己归成一个个合集\n- 能连的服务商多了 15 家，没有的贴上接口文档也能接\n- 付完款自动激活，激活码记在“设置 → 关于”\n- 画布上的图片能复制到聊天窗口；出图能选 1K、1.5K、2K\n- 服务商忙的时候排队等，不再成批失败；另外修了一批小问题\n- Mac 换到这一版，系统会按 Key 逐个问一次钥匙串密码，以后更新只问一次",
+  "notesEn": "- New app, Photo shoot: add a few photos, say what it should look like, and get a whole set of the same person\n- New apps, Product page and Product video: start from a few product photos and click any words to change them\n- Motion no longer needs a clip to copy. Say what you want, or get a one-minute explainer with voice-over, music, and captions\n- Director's stage can build in detail: once people and cameras are where you want them, one click gives you real action and a real set\n- Apps open right where you work. Drag photos in, paste them, or choose from Assets\n- Edit posters and motion graphics by telling Zhiying what to change. Long text on posters is easier to lay out\n- Zhiying doesn't stop halfway and picks up by itself after a dropped connection or a restart. Save a way of working you like as a skill\n- The inspiration library sorts itself into collections\n- 15 more providers to connect. If yours isn't listed, paste its API docs\n- Activation happens by itself after you pay, and your code is kept in Settings → About\n- Copy images from the canvas into a chat, and choose 1K, 1.5K, or 2K for new ones\n- When a provider is busy, tasks wait their turn instead of failing together. Many small fixes too\n- On a Mac, the system asks for your keychain password once per key this time, and only once in later updates",
+  "pub_date": "2026-12-30T20:57:10.411Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.2/Dreamhalo_mac-arm64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFlncGI3eWlxWFRpazhjNk9SWERtNmdpRk5wc0NZTGFtQWZ1OEl6SHBzSWRCa3BzOUlFNHRkcGRqWWYrY1R1NUZnWXhWbE9NZ20wOGJMbkhqQzd6K1FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTI0NDg0CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjEuMgpaWTdLMnlPeEwybW9rdjdndjBmWEowRU1BaDlVNW1vek1QSzFrUW1MNDNReEZMTWJQWHovQ3lvcVBRWDJNcnhBTmRPdE9JRWFneDhOTmk5QjlyL0xCUT09Cg==",
-      "size": 64836294,
-      "sha256": "445b77b5ce512d20dba11f98a75de7a029de6886a44b96fc2dd4b3adabb67213"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.3/Dreamhalo_mac-arm64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFhhNnFZeGNDYnpnRWJsQW1ETFJDeVVOM3BERDdtL0dzcGRXbE9sbFE0TG9oY3hONGFHeU5kMzJpN24xeEhOdjI5Ky9kTkp5Y3hwOWJ0VXJubjhtV3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjY0MjI5CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjEuMwpQcXJ2MjRMTHh2RmViY1ZUZXp3ay9seVZxQk9iaGdEUW5pcWxsYUNQNW5PTUJFaVZ0bUNhUXpGSW43eCtZNGo1ZkNIYlAzR2pJNUtSbXBCUFhQUUZCZz09Cg==",
+      "size": 89159542,
+      "sha256": "457bc154c80ba4f42fd3705f71c5962bfa6d17ef7c995819835d415001a5e9da"
     },
     "windows-x86_64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.2/Dreamhalo_windows-x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFNXMW5BajZyaEN6amJkMjV4Mnk5eVU3bk1Zb1NHdk1VMStqbzRkbmtJNUdCVUFIb3dHZUkvTVAzSkluRkdUTlFLN3RxWTBmd3IrM0JZMEJzR3U1WmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTI0MzY5CWZpbGU66YCg5qKm6IixXzEuMS4yX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjEuMgp3dFlVOEJ6ZHpLeU5pYjlaVW8wVWJqZWhaTE94Z201cHcrNldTMlNoK2lWNlA0bjYvckFQMUY2SlkrQVhGb3RUZzBzZXBGc2l6cDZQczdBTW5YaWJBdz09Cg==",
-      "size": 76295466,
-      "sha256": "8acbd846d67f0c212f321a2c3905d0db386f8736bdcc1a7c838a9b1390ad9909"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.3/Dreamhalo_windows-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGJ3RnVmSCtaKzVqMjg4ek9jUVJ4VHE3MmNqQ2ZOV1g2a1hldnB4aytTZVR0dCtwOW5XZ0ZaSVZ6VGQvRXJYQWFsTmg3RTRad0c4QktiamJhbGFDeUFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjY0MDc3CWZpbGU66YCg5qKm6IixXzEuMS4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjEuMwpBRVpVclJlZ3g5R3hmNDA1VTI4Tk43S3lhL3FPM21uMlRWUUpwZTI2THRIeGdVUUFUQjBnbzllbFZEajhKdjg0ZFlUMkU4bFRtTFdHY2wyTkltRWFBdz09Cg==",
+      "size": 90216019,
+      "sha256": "7eae4214c0aa377148f6cefbf3608ffc18829dafd056a0e75bffb4dd7ac5eb60"
     }
   }
 }

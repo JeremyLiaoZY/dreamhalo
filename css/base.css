@@ -8,6 +8,12 @@
   --serif: "Songti SC", "Noto Serif SC Variable", "Source Han Serif SC", "Noto Serif CJK SC", serif;
   --out: cubic-bezier(.16, 1, .3, 1);
 }
+/* 英文页（en.html）：中文字体里带的英文字母疏密不匀，换成真正的英文字体。正文用系统的，标题用 Gloock */
+@font-face { font-family: Gloock; src: url("../font/en/gloock.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+:root:lang(en) {
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Gloock, Georgia, "Times New Roman", serif;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; overflow-x: clip; }
 body { color: var(--ink); background: #f3e3d8; font: 17px/1.75 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -53,12 +59,9 @@ body[data-sky="dusk"] .dusk, body[data-sky="plum"] .plum, body[data-sky="rose"] 
 .nav a:hover { background: #fff; }
 .nav .home { display: flex; align-items: center; gap: 8px; margin-right: auto; }
 .nav .home img { width: 22px; height: 22px; border-radius: 5px; }
-.nav .get-it, .nav .buy { background: var(--red); box-shadow: 0 0 0 2.5px rgba(255, 252, 248, .92); color: #fff; }
-.nav .get-it:hover, .nav .buy:hover { background: #c23211; }
+.nav .get-it { background: var(--red); box-shadow: 0 0 0 2.5px rgba(255, 252, 248, .92); color: #fff; }
+.nav .get-it:hover { background: #c23211; }
 .nav .get-it { opacity: 0; margin-right: -78px; pointer-events: none; }
-/* 买码页上线以后，角上那个红的是“激活码”，“下载”让成白的，从它左边滑出来 */
-[data-shop="open"] .nav .get-it { margin-right: -72px; background: rgba(255, 252, 248, .86); box-shadow: none; color: inherit; }
-[data-shop="open"] .nav .get-it:hover { background: #fff; }
 .nav.on .get-it { opacity: 1; margin-right: 0; pointer-events: auto; }
 
 .phone .pc { display: none; }
@@ -69,7 +72,7 @@ footer { position: relative; z-index: 3; padding: 28px 0 36px; font-size: 14px; 
 
 @media (max-width: 760px) {
   .nav { padding: 12px 14px; }
-  .showing .nav .aside, body[data-at="get"] .nav :is(.aside, .buy), [data-shop="open"] .showing .nav .get-it { opacity: 0; pointer-events: none; } /* 让给步骤条、让给太阳 */
+  .showing .nav .aside, body[data-at="get"] .nav .aside { opacity: 0; pointer-events: none; } /* 让给步骤条、让给太阳 */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

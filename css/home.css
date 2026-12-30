@@ -166,7 +166,12 @@ body[data-top="dusk"] .hero .btn:not(.main) { background: rgba(255, 255, 255, .2
 @media (max-width: 760px) and (max-height: 700px) {
   .hero .what { display: none; }
 }
-@media (max-width: 380px) {
-  .steps { gap: 0; font-size: 12.5px; }
-  .steps li { padding: 3px 7px; } /* 右边还有“激活码”，别碰上 */
+/* 英文页（en.html）：同一套样子，英文字宽，几处收一收 */
+:lang(en) .say-get p { max-width: 27em; text-wrap: balance; }
+:lang(en) .ask-box .line { font: 18px/1.6 Georgia, serif; }
+:lang(en) .ask-box .line.empty { font: 15px/1.9 var(--sans); }
+@media (max-width: 760px) {
+  :lang(en) .steps li { padding: 3px 9px; }
+  :lang(en) .window .bar b { white-space: nowrap; }
+  :lang(en) .window .bar b:nth-child(n + 5) { display: none; } /* 六个放不下，后两个不写 */
 }

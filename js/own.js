@@ -21,22 +21,22 @@
       if (jobs.has(row)) return;
       jobs.set(row, 0);
       row.button.disabled = true;
-      row.button.textContent = "安装中";
+      row.button.textContent = Site.say("安装中");
       track.classList.remove("off");
       $(".size", row.el).hidden = true;
-      said.textContent = "这里快放。真装要下几个到几十个 GB，等它自己下完就行。";
+      said.textContent = Site.say("这里快放。真装要下几个到几十个 GB，等它自己下完就行。");
     });
   }
 
   function show(row, part) {
     row.track.style.setProperty("--done", part);
-    row.line.textContent = part < 1 ? `${(row.size * part).toFixed(1)} GB / ${row.size} GB` : `选${row.kind}模型的时候，就能选到它。`;
+    row.line.textContent = part < 1 ? `${(row.size * part).toFixed(1)} GB / ${row.size} GB` : Site.say("选{kind}模型的时候，就能选到它。", { kind: row.kind });
     if (part < 1) return;
     row.track.classList.add("off");
     $(".size", row.el).hidden = false;
-    row.button.textContent = "已装好";
+    row.button.textContent = Site.say("已装好");
     const left = rows.some((one) => one.el.offsetParent && !(jobs.get(one) >= 1));
-    said.textContent = left ? "装好了。断了网也能用。" : "都装好了。断了网也能用。";
+    said.textContent = Site.say(left ? "装好了。断了网也能用。" : "都装好了。断了网也能用。");
   }
 
   Site.acts.push({

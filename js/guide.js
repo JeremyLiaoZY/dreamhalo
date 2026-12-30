@@ -1,7 +1,9 @@
-// “怎么用”：六课，每课几屏真界面。spot 是这一屏要点的地方（按 1200×750 的窗口量的）。
+// “怎么用”：六课，每课几屏真界面，圈着这一屏要点的地方。
 (() => {
   const { $, clamp, ribbon } = Site;
-  const { lessons, places } = GUIDE;
+  const { lang } = document.documentElement, english = lang === "en";
+  const places = PLACES[lang];
+  const lessons = GUIDE.lessons.map((one) => ({ ...one, steps: one.steps.filter((step) => !english || !step.chinese) }));
   const W = 1200, H = 750;
   const list = $(".course"), screen = $(".screen"), pan = $(".pan", screen), hit = $(".spot", screen);
   const shots = [...screen.querySelectorAll("img")];
@@ -9,7 +11,7 @@
 
   const rows = lessons.map((one, i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<button class="title" type="button"></button><div class="more"><div><p class="say" aria-live="polite"></p><div class="row"><button class="back" type="button">上一步</button><button class="next" type="button"></button><span></span></div></div></div>`;
+    li.innerHTML = `<button class="title" type="button"></button><div class="more"><div><p class="say" aria-live="polite"></p><div class="row"><button class="back" type="button">${Site.say("上一步")}</button><button class="next" type="button"></button><span></span></div></div></div>`;
     $(".title", li).textContent = one.title;
     $(".title", li).addEventListener("click", () => open(i));
     $(".back", li).addEventListener("click", () => (step -= 1, render()));
@@ -17,7 +19,7 @@
     list.append(li);
     return li;
   });
-  const src = (one) => `img/ui/${one.shot}.webp`;
+  const src = (one) => `img/ui/${english ? "en/" : ""}${one.shot}.webp`;
   const finished = () => step === lessons[lesson].steps.length - 1;
 
   const narrow = () => innerWidth <= 1000;
@@ -31,7 +33,7 @@
   function next() {
     if (!finished()) step += 1;
     else if (lesson < lessons.length - 1) return open(lesson + 1);
-    else return void (location.href = "index.html#get");
+    else return void (location.href = $(".nav .get-it").href);
     render();
   }
 
@@ -45,7 +47,7 @@
     $(".say", li).textContent = one.say;
     $(".row span", li).textContent = `${step + 1} / ${steps.length}`;
     $(".back", li).disabled = step === 0;
-    $(".next", li).textContent = !last ? "下一步" : lesson < lessons.length - 1 ? "下一课" : "去下载";
+    $(".next", li).textContent = Site.say(!last ? "下一步" : lesson < lessons.length - 1 ? "下一课" : "去下载");
     const image = shots[(front = 1 - front)];
     image.src = src(one);
     image.alt = one.say;
@@ -57,7 +59,7 @@
     image.decode().then(show, show);
     const after = steps[step + 1] ?? lessons[lesson + 1]?.steps[0];
     if (after) new Image().src = src(after);
-    const place = one.at ?? places[one.shot];
+    const place = places[one.at ?? one.shot] ?? null;
     target = last && !one.at ? null : place; // 最后一步多半是看结果，要点的才圈
     hit.hidden = !target;
     hit.classList.toggle("row", Boolean(target) && row());

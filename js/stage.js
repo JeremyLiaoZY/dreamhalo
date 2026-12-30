@@ -2,6 +2,7 @@
 (() => {
   const { $, clamp, ease, mix, still, ribbon, pointer } = Site;
   const { tiles, scenes } = SITE;
+  const english = document.documentElement.lang === "en";
   const root = $(".stage"), gather = $(".gather"), head = $(".gather .head"), frameBox = $(".window");
   const zoom = $(".zoom"), look = $(".look"), steps = [...document.querySelectorAll(".steps li")];
   const pick = $(".pick"), base = $(".photo.dim"), clear = $(".photo.clear"), made = $(".photo.new");
@@ -16,8 +17,8 @@
     const el = document.createElement("button");
     el.className = "tile";
     el.type = "button";
-    el.setAttribute("aria-label", `看看造梦舱怎么拆“${tile.title}”`);
-    el.innerHTML = `<img src="img/tile/${tile.name}.webp" alt="" decoding="async">${i === 1 ? "<i>点开看看</i>" : ""}`;
+    el.setAttribute("aria-label", Site.say("看看造梦舱怎么拆“{title}”", tile));
+    el.innerHTML = `<img src="img/tile/${tile.name}.webp" alt="" decoding="async">${i === 1 ? `<i>${Site.say("点开看看")}</i>` : ""}`;
     el.addEventListener("click", () => {
       gather.classList.add("touched");
       openLook(i);
@@ -87,7 +88,7 @@
     $("figure img", look).alt = tile.title;
     $("figure", look).style.setProperty("--photo", `url("../img/tile/${tile.name}.webp")`);
     $(".why", look).textContent = tile.why;
-    for (const key of ["light", "frame", "tip"]) $(`[data-part="${key}"]`, look).textContent = tile[key].replace(/[。；]?$/, "。");
+    for (const key of ["light", "frame", "tip"]) $(`[data-part="${key}"]`, look).textContent = tile[key].replace(/[。；.]?$/, english ? "." : "。");
     $(".colors", look).innerHTML = tile.swatches.map((c) => `<i style="background:${c}"></i>`).join("");
     look.classList.add("on");
     $(".close", look).focus({ preventScroll: true });
@@ -126,7 +127,7 @@
   scenes.forEach((scene, i) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("aria-label", `换成${scene.title}那张`);
+    button.setAttribute("aria-label", Site.say("换成{title}那张", scene));
     button.innerHTML = `<img src="img/tile/${scene.name}.webp" alt="">`;
     button.addEventListener("click", () => (hands(), show(i)));
     albums.append(button);
@@ -164,10 +165,10 @@
     made.style.transition = "opacity .45s";
     made.style.opacity = 0;
     origin.classList.remove("on");
-    line.textContent = "点照片上喜欢的地方，或者点上面的字";
+    line.textContent = Site.say("点照片上喜欢的地方，或者点上面的字");
     line.className = "line empty";
     go.disabled = true;
-    go.textContent = "开始";
+    go.textContent = Site.say("开始");
     place();
     mark();
   }
@@ -235,7 +236,7 @@
     at.mode = "made";
     pick.classList.add("made");
     made.style.clipPath = "";
-    go.textContent = "再圈一点";
+    go.textContent = Site.say("再圈一点");
     go.disabled = false;
     ribbon.jump({ ...to, x: -to.r * 5, spot: "outside" }); // 从画面外飘进来
     mark();
@@ -357,12 +358,12 @@
     }
     const y = ring.y - drop;
     const named = at.mode !== "grow" && ring.closed > 0.9 && ribbon.flight?.t !== 0;
-    if (named) tag.textContent = at.mode === "made" ? `从${spot.label}来的` : spot.label;
+    if (named) tag.textContent = at.mode === "made" ? Site.say("从{label}来的", spot) : spot.label;
     tag.classList.toggle("on", named);
-    const reach = ring.r + ring.w / 2, right = ring.x + reach + 14, side = right + tag.offsetWidth > W - 8;
+    const reach = ring.r + ring.w / 2, right = ring.x + reach + 14, side = right + tag.offsetWidth > W - 8, left = ring.x - reach - 14 - tag.offsetWidth;
     if (at.mode === "made") tag.style.transform = `translate(${Math.max(10, ring.x - tag.offsetWidth / 2)}px, ${y - ring.r - 58}px)`;
-    else if (Site.small) tag.style.transform = `translate(${clamp(ring.x - tag.offsetWidth / 2, 8, W - tag.offsetWidth - 8)}px, ${y + reach + 8}px)`;
-    else tag.style.transform = `translate(${side ? ring.x - reach - 14 - tag.offsetWidth : right}px, ${y - 20}px)`;
+    else if (Site.small || (side && left < 8)) tag.style.transform = `translate(${clamp(ring.x - tag.offsetWidth / 2, 8, W - tag.offsetWidth - 8)}px, ${y + reach + 8}px)`;
+    else tag.style.transform = `translate(${side ? left : right}px, ${y - 20}px)`;
     origin.style.transform = `translate(${ring.x - origin.offsetWidth / 2}px, ${ring.y - sink - origin.offsetHeight / 2}px)`;
   }
 
