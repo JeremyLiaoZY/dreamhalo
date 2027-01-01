@@ -21,7 +21,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: 放进最新一版的安装包
+      - name: 放进最新一版的安装包，和剪辑用的包
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -29,6 +29,10 @@ jobs:
           rsync -a --exclude .git --exclude .github --exclude _site ./ _site/
           gh release download --repo "$GITHUB_REPOSITORY" --dir _site/download \
             --pattern Dreamhalo_mac-arm64.dmg --pattern Dreamhalo_windows-x64-setup.exe
+          # 应用里头一次用剪辑时从这里下，旧版要的旧编号也留着。
+          if gh release view parts --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release download parts --repo "$GITHUB_REPOSITORY" --dir _site/download --pattern 'openfilm-*.zip'
+          fi
           ls -l _site/download
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

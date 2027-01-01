@@ -1,20 +1,20 @@
 {
-  "version": "1.1.3",
-  "notes": "- 新应用“写真”：放几张照片，说一句想拍成什么样，出来一整组，都是同一个人\n- 新应用“详情页长图”和“商品视频”：放几张商品照片就能做，字点着就改\n- 动效不用先有原片，说一句就做；还能做一分钟讲解片，配音、配乐、字幕都有\n- 导演台能“细搭”：站位和镜头摆满意了点一下，动作和场地都做成真的\n- 应用点开就能做：照片拖进来、粘贴，或者从资产库选\n- 海报和动效能跟织映说着改；海报上字多了也好排\n- 织映没做完不会停，断网、重开都自己接上；满意的做法能存成技能\n- 灵感库自己归成一个个合集\n- 能连的服务商多了 15 家，没有的贴上接口文档也能接\n- 付完款自动激活，激活码记在“设置 → 关于”\n- 画布上的图片能复制到聊天窗口；出图能选 1K、1.5K、2K\n- 服务商忙的时候排队等，不再成批失败；另外修了一批小问题\n- Mac 换到这一版，系统会按 Key 逐个问一次钥匙串密码，以后更新只问一次",
-  "notesEn": "- New app, Photo shoot: add a few photos, say what it should look like, and get a whole set of the same person\n- New apps, Product page and Product video: start from a few product photos and click any words to change them\n- Motion no longer needs a clip to copy. Say what you want, or get a one-minute explainer with voice-over, music, and captions\n- Director's stage can build in detail: once people and cameras are where you want them, one click gives you real action and a real set\n- Apps open right where you work. Drag photos in, paste them, or choose from Assets\n- Edit posters and motion graphics by telling Zhiying what to change. Long text on posters is easier to lay out\n- Zhiying doesn't stop halfway and picks up by itself after a dropped connection or a restart. Save a way of working you like as a skill\n- The inspiration library sorts itself into collections\n- 15 more providers to connect. If yours isn't listed, paste its API docs\n- Activation happens by itself after you pay, and your code is kept in Settings → About\n- Copy images from the canvas into a chat, and choose 1K, 1.5K, or 2K for new ones\n- When a provider is busy, tasks wait their turn instead of failing together. Many small fixes too\n- On a Mac, the system asks for your keychain password once per key this time, and only once in later updates",
-  "pub_date": "2026-12-30T20:57:10.411Z",
+  "version": "1.1.4",
+  "notes": "- 新应用“剪辑”：放进视频、照片和声音就能剪，自己动手、说一句让织映剪都行。头一次用要下载约 200 MB\n- 织映剪了哪里，时间线上都标着，哪一笔不满意就单独撤那一笔\n- 放着片子说话就能改，比如“这儿拖了”“字大一点”；也可以看完整条，把意见一起交给它\n- 自带五百多个文字、滤镜、特效、转场、贴纸、音乐和音效，剪的时候不用联网\n- 剪好的成片能拿回来加字、加特效，原片锁着不会动\n- 能导出视频、GIF、图片、音频和字幕；Mac 上还能导出剪映、达芬奇、Premiere Pro、Final Cut Pro 的工程，接着细剪\n- 导演台有浅色了，跟着应用走\n- 时长、集数这类选项换成了滑块\n- 画布上放视频，播放条不再挡着画面\n- 剪辑要 macOS 13 或更新的系统",
+  "notesEn": "- New app, Edit: add videos, photos, and sound, then cut by hand or tell Zhiying what you want. The first time, it downloads about 200 MB\n- Everything Zhiying changes is marked on the timeline, and you can undo any one change on its own\n- Talk while the film plays (“this drags”, “bigger text”) to change it, or watch it through and hand over all your notes at once\n- Over 500 titles, filters, effects, transitions, stickers, music tracks, and sounds are built in and work offline\n- Bring back a finished video to add text and effects. The original stays locked\n- Export video, GIFs, images, audio, and captions. On a Mac, you can also export a project for Jianying, DaVinci Resolve, Premiere Pro, or Final Cut Pro\n- Director's stage now has a light theme that follows the app\n- Durations, episode counts, and similar options are now sliders\n- On the canvas, the playback bar no longer covers the video\n- Edit needs macOS 13 or later",
+  "pub_date": "2027-01-01T17:18:51.045Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.3/Dreamhalo_mac-arm64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFhhNnFZeGNDYnpnRWJsQW1ETFJDeVVOM3BERDdtL0dzcGRXbE9sbFE0TG9oY3hONGFHeU5kMzJpN24xeEhOdjI5Ky9kTkp5Y3hwOWJ0VXJubjhtV3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjY0MjI5CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjEuMwpQcXJ2MjRMTHh2RmViY1ZUZXp3ay9seVZxQk9iaGdEUW5pcWxsYUNQNW5PTUJFaVZ0bUNhUXpGSW43eCtZNGo1ZkNIYlAzR2pJNUtSbXBCUFhQUUZCZz09Cg==",
-      "size": 89159542,
-      "sha256": "457bc154c80ba4f42fd3705f71c5962bfa6d17ef7c995819835d415001a5e9da"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.4/Dreamhalo_mac-arm64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGZETHp1MWRhWTlwTFlFMk91cXI5V0R0N0VnWGlDS2RBdjVIUHgrZmV3bTg2Y1BKNzdjTm9ZRnZzU3VaN1dIQzdzRUd5WEpleTc4SFFzeE9wNGxPUUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODIzOTI5CWZpbGU6RHJlYW1oYWxvLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjEuNAp3ZVJFTVphK2UyQ1h2K1FYcDdWSkR4K2paL0JmQ0dMTVRidnhhR1phd1AvSU9PT2tQRFVxbkFXcVZ4Z0gyWG9XQWxnQU81RTB3MXlGM0lhWmk3MTNBZz09Cg==",
+      "size": 92670437,
+      "sha256": "1d08a9dd14e6858e1c7f6735d7942b3a94fa919d2eabc15cd60af46adaa69e47"
     },
     "windows-x86_64": {
-      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.3/Dreamhalo_windows-x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTGJ3RnVmSCtaKzVqMjg4ek9jUVJ4VHE3MmNqQ2ZOV1g2a1hldnB4aytTZVR0dCtwOW5XZ0ZaSVZ6VGQvRXJYQWFsTmg3RTRad0c4QktiamJhbGFDeUFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjY0MDc3CWZpbGU66YCg5qKm6IixXzEuMS4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjEuMwpBRVpVclJlZ3g5R3hmNDA1VTI4Tk43S3lhL3FPM21uMlRWUUpwZTI2THRIeGdVUUFUQjBnbzllbFZEajhKdjg0ZFlUMkU4bFRtTFdHY2wyTkltRWFBdz09Cg==",
-      "size": 90216019,
-      "sha256": "7eae4214c0aa377148f6cefbf3608ffc18829dafd056a0e75bffb4dd7ac5eb60"
+      "url": "https://github.com/JeremyLiaoZY/dreamhalo/releases/download/v1.1.4/Dreamhalo_windows-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeXFaTnI3RENXTFIyREZ2S3BWaHB6OEZNTmRsZDhJOXRJeTF3bWlaclpwaGhjMkFLSTYvN0xrY2NIUUNITklwMTQyM3NSRUc1UVNhZGZNRE8rdWNjQjNuaFlrbDNnWlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODIzOTI4CWZpbGU66YCg5qKm6IixXzEuMS40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjEuNApYbXpHN0g2SDJkaUxPN0lyOXVTa3hjSk9ITitQdnhmQjFpeG1pRGRkaGR0QjZDeG1QdWNlRU1Ib2ZBSmcrUzMzRFp1YVR4VmpoSjdHR0lnUVdEYmtEUT09Cg==",
+      "size": 97240158,
+      "sha256": "8a16ffad606a0c0acb915f5e617a6ec741fb06df9ad42a090fc37520aae21005"
     }
   }
 }
